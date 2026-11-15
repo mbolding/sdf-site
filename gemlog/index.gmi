@@ -1,5 +1,7 @@
 # mbolding's gemlog
 
+=> 2026-11-11-listening-in-the-woods.gmi 2026-11-11 Listening in the Woods
+=> 2026-11-08-the-glassblower-of-hain.gmi 2026-11-08 The Glassblower of Hain
 => 2026-11-08-evening-on-the-tsour-vai.gmi 2026-11-08 Evening on the Tsour-Vai
 => 2026-11-08-the-salt-road-part-two.gmi 2026-11-08 The Salt Road, Part Two
 => 2026-11-08-the-salt-road.gmi 2026-11-08 The Salt Road
