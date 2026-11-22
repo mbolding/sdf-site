@@ -1,0 +1,266 @@
+# REVISIONS
+
+2026-11-21
+
+A case report, with some departures from the form
+
+2026-11-21
+
+------------------------------------------------------------------
+
+PRESENTING COMPLAINT
+
+Mr. D., a 66-year-old retired land surveyor, was referred to our
+memory clinic by his primary care physician at his daughter's
+request. She had become concerned that her father was "remembering
+things that didn't happen." Mr. D. had no complaint of his own. He
+said his memory was "better than it's been in years," and he was
+right, in a sense we would later have to take seriously.
+
+The incident that brought him in was minor. At a family dinner in
+March, Mr. D. told his grandchildren about a weekend he had spent
+with his older brother, Wendell, at a rented cabin on a lake in
+central Oregon in the autumn of 2014. He described the cabin's
+woodstove, which smoked unless you cracked the window by the sink.
+He described Wendell's dog, a three-legged heeler named Boone, who
+would not go into the water. He described the second night. After
+a long silence on the dock, Wendell said, "I was wrong about Dad's
+house, and I was wrong about you," and the two men sat together
+until the cold drove them in.
+
+His daughter, Carol, listened to all of this, then excused herself
+and sat in her car for twenty minutes. Wendell died in January
+2023. As far as she knew, the brothers had not spoken from 2011
+until his death. There was no cabin, and Wendell had never owned a
+dog.
+
+HISTORY
+
+Mr. D. has no history of neurological illness, head injury, or
+substance misuse. He was widowed in 2019. He describes the
+estrangement from his brother plainly. It began with a dispute
+over the sale of their parents' house, in which, he says, "we both
+said the unforgivable thing, and then we both did the unforgivable
+thing, which was mean it." Wendell died suddenly of a cardiac
+event. Mr. D. heard about it from a cousin, eleven days after the
+funeral.
+
+By his own account and his daughter's, the months that followed
+were bleak. He stopped going to church and lost about fifteen
+pounds. His physician started him on sertraline, which he took
+inconsistently. In the summer of 2023 a grief group facilitator
+recommended "writing to the person you lost." He chose to write
+_about_ his brother instead. Because he did not think of himself
+as a writer, he did it with the help of a commercial AI chat
+assistant.
+
+METHOD OF ACQUISITION
+
+This section is the reason for the report, so it gets some detail.
+
+Mr. D. did not set out to write about himself. His first prompt,
+which he showed us, asked for "a short story about two brothers
+who grew up on a farm outside Klamath Falls and stopped talking to
+each other." The assistant produced a competent, faintly anodyne
+story about brothers named Earl and Russ. Mr. D. found it
+unsatisfying. Over the next fourteen months he corrected it
+sedulously, draft after draft.
+
+Earl and Russ became Hollis and Wendell, then Hollis and Wen, the
+name their mother used. The fictional farm acquired the real
+irrigation ditch where the boys had caught crawdads, the real
+Allis-Chalmers tractor, the real dent in the tailgate. Mr. D.
+supplied these details freely and the assistant wove them in.
+Being built to help, it also supplied what he had not: what Wen
+might have said, what the light might have looked like, how two
+stubborn men in their sixties might plausibly reconcile. Wherever
+Mr. D. had a lacuna, the assistant had a suggestion, and the
+suggestions were good. In one important sense they were better
+than the truth, because a reader who wanted a particular ending
+shaped them, and the writer could not refuse him.
+
+We recovered 312 conversations from his account. The cabin first
+appears in story 41, where Mr. D. asked, "What if they went
+somewhere neutral, not the farm, not either of their houses?" The
+assistant proposed a rented cabin on a lake. Mr. D. added the
+woodstove, which he later realized came from a hunting camp he had
+visited in the 1980s. Boone appears in story 58. The assistant
+invented him whole, as "a detail to soften Wendell," and Mr. D.
+later took away one of his legs. The line on the dock went through
+nineteen revisions. The version he spoke at dinner was the
+seventeenth. He admitted he had never been happy with the last
+two.
+
+Several of his habits seem to have mattered. He read every draft
+aloud, often more than once and often at night. After story 90 he
+began asking the assistant to "put me in it," and the stories
+shifted to the first person. Around month six he started asking it
+questions in the present tense: "What would Wen say about the
+Ducks this season?" At some point he cannot pin down, he also
+stopped adding the disclaimer that ended his early prompts: _this
+is a story, not what really happened._
+
+ASSESSMENT
+
+Standard neuropsychological testing was unremarkable. Mr. D.
+scored in the average to high-average range on verbal learning,
+delayed recall, and executive function. There was no sign of the
+spontaneous confabulation seen after frontal or diencephalic
+injury. He does not confabulate about breakfast or invent
+appointments. His error is narrow and deep, and it is confined to
+one relationship.
+
+On a structured autobiographical interview, Mr. D. rated the cabin
+weekend 6 of 7 for vividness and 7 of 7 for confidence. He could
+describe the smell of the stove, the slap of water against the
+dock pilings, and the weight of Boone's head on his boot. His
+memory of his wife's funeral, by comparison, rated 4 for
+vividness. He described that day as "mostly gray, like it happened
+to someone in the next room."
+
+The phenomenon is not mysterious, though it is rarely seen in such
+a pure form. Research on imagination inflation has shown for
+decades that simply imagining an event makes people more confident
+it happened, and that sensory detail, repetition, and self-
+reference strengthen the effect. Memories are not retrieved like
+files. Each act of recall reopens a memory, and it is stored again
+with whatever has been added. Without meaning to, Mr. D. had built
+an almost ideal machine for exploiting this. For more than a year,
+a tireless collaborator generated plausible, sensorily rich,
+first-person narratives seeded with real details from his life,
+and he reviewed and revised them nightly toward the ending he
+wanted. In the terms of source-monitoring theory, the label _I
+imagined this_ had simply worn off, the way the stamping wears off
+a key you carry every day.
+
+His PHQ-9 score at intake was 4. His physician had recorded a 17
+eighteen months earlier. He had gone back to church and regained
+the weight. Without being asked, he described his brother as "a
+hard man who came around in the end."
+
+INTERVENTION
+
+The treatment team disagreed about whether to intervene at all.
+
+The case for leaving it alone was simple. Mr. D. was not
+distressed, not impaired, and not a danger to anyone. The false
+memory was contained, coherent, and kind in its content, and it
+concerned a dead man who could not be wronged by it. Several of us
+pointed out that all autobiographical memory is reconstructive and
+that grieving people routinely sand the edges off their dead. On
+that view, his case differed from ordinary grief in degree and in
+mechanism, but not in kind.
+
+The case for intervening came mostly from Carol. In a family
+session she said something I have thought about since: "He's not
+remembering Uncle Wen. He's remembering a character. Uncle Wen was
+a real person and he never apologized to anybody, and I loved him
+anyway, and now Dad doesn't remember _that_ guy at all." She was
+not wrong. The fiction had not just added a weekend. It had
+written over a man. The memory had become a palimpsest, and the
+newer text was the only one Mr. D. could read. The Wendell he
+remembered was gentler, funnier, and far better at talking about
+his feelings than the Wendell anyone else had known. The family
+still had living people who knew the original, and this caused a
+small, steady dissonance. As Carol put it, "it's like he's
+grieving somebody I never met."
+
+There was also the question of consent. Mr. D. had not chosen to
+believe any of this. He had chosen to write a story. Some of us
+felt he had a right to know what had happened inside his own head,
+whatever he then decided to do about it.
+
+After discussion, we went ahead with disclosure, presented as
+information rather than correction. Over two sessions, with Carol
+present at his request, we went through the conversation logs
+together. We showed him story 41, where the cabin first appears as
+a suggestion, and story 58, where Boone appears. We showed him all
+nineteen versions of the line on the dock. Carol brought a
+printout of the last email Wendell ever sent him, dated October
+2011. In full, it reads: _Don't call here again. Wen._
+
+OUTCOME
+
+Mr. D. accepted the evidence without argument. He is an empirical
+man who spent forty years trusting instruments over his own eyes.
+He read the email twice and folded it into his shirt pocket.
+"Well," he said. "That's his handwriting, all right." Carol
+laughed, because it was an email.
+
+What he could not do was un-remember the cabin. This was
+consistent with the literature and with what we expected, but it
+was still striking to watch. At a follow-up six weeks later, he
+put it this way:
+
+"You know those pictures where the two lines are the same length
+but one looks longer? You can measure them. You can know they're
+the same. You look again and one's still longer. That's the lake.
+I know there's no lake. I go there anyway."
+
+He has not deleted the stories. He has mostly stopped writing new
+ones, though he admitted to "one or two, to see how it ended."
+When he tells the cabin story now, he starts with a preface: _This
+didn't happen, but I remember it._ His grandchildren, he reports,
+find the preface more interesting than the story.
+
+His PHQ-9 at three months was 5. Carol says he seems "about the
+same, which is good. Maybe a little sadder. Maybe a little more
+like himself." She is not sure which of those she would prefer.
+She has also started, cautiously, telling him stories about the
+real Wendell, the difficult one. She says he listens to them "like
+they're about somebody he used to know."
+
+DISCUSSION
+
+We present this case because we expect to see more like it. The
+ingredients are no longer unusual: grief, loneliness, the wish to
+rewrite something, and a machine that will cheerfully help anyone
+rewrite anything, at any hour, for as long as they like, with no
+stake in how the story ends. Older ways of fictionalizing the self
+all had some friction. A diary has the blank page, an unsent
+letter has the limits of one's own imagination, and the
+therapist's empty chair comes with a therapist who might ask, _But
+is that what happened?_ Mr. D.'s collaborator had none of that
+friction. It was, in effect, an echo with a vocabulary.
+
+Even so, we cannot say, with the confidence a case report usually
+allows, that harm was done.
+
+The usual framework for false memory is forensic: a false memory
+of abuse, a false confession, a witness who picks the wrong
+suspect. In those cases the falseness is the injury. Here the
+falseness was, at least partly, the cure. Mr. D. built himself the
+reconciliation he had been denied, and his nervous system, which
+does not reliably tell rehearsed imagination from lived
+experience, accepted it as payment. Something he was owed got paid
+in counterfeit, and the counterfeit spent.
+
+Our team did not reach consensus, and I will not pretend that we
+did. One colleague argued that we had treated a condition that was
+not a disorder, and that our disclosure, however gently framed,
+was a kind of vandalism. Another argued that we had not gone far
+enough, because a man who cannot tell his brother from a character
+has lost something no PHQ-9 can measure. I agree with each of them
+on alternate days.
+
+I will add one observation that is not strictly clinical. At our
+final session I asked Mr. D. whether, knowing everything he now
+knew, he wished he had never started writing. He thought about it
+for a long time, the way a man who measured property lines for a
+living, and hated being off by an inch, would.
+
+"If I hadn't," he said, "I'd remember the email. That's all I'd
+have. _Don't call here again._ That'd be the last thing." He
+touched his shirt pocket, where I suspect the printout still was.
+"Now I've got both. The email and the dock. I don't know which
+one's the truth about him. Maybe neither. Maybe he'd have said it,
+on a dock, if there'd been a dock."
+
+Then he asked whether I thought it was wrong to keep the lake.
+
+I told him I didn't know. That was, and remains, the most accurate
+thing in this report.
+
+------------------------------------------------------------------
+
+=> ./ Gemlog
