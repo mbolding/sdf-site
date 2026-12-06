@@ -31,6 +31,8 @@
   --xe-soft: #ECE9FB;
   --c13: #0B6E78;
   --c13-soft: #DFEEF0;
+  --p31: #A4530C;
+  --p31-soft: #F8EADC;
   --tone: var(--accent);
   --tone-soft: var(--accent-soft);
   --f-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
@@ -43,13 +45,13 @@
   :root:not([data-theme="light"]) {
     --bg: #0E1318; --panel: #161D24; --fg: #E2E8EE; --muted: #8C99A7; --line: #29333D;
     --accent: #4DB6C0; --accent-soft: #15343A; --xe: #A196F2; --xe-soft: #252046;
-    --c13: #4DB6C0; --c13-soft: #15343A; color-scheme: dark;
+    --c13: #4DB6C0; --c13-soft: #15343A; --p31: #E8A764; --p31-soft: #3A2814; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0E1318; --panel: #161D24; --fg: #E2E8EE; --muted: #8C99A7; --line: #29333D;
   --accent: #4DB6C0; --accent-soft: #15343A; --xe: #A196F2; --xe-soft: #252046;
-  --c13: #4DB6C0; --c13-soft: #15343A; color-scheme: dark;
+  --c13: #4DB6C0; --c13-soft: #15343A; --p31: #E8A764; --p31-soft: #3A2814; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -99,6 +101,9 @@ main .wrap { display: flex; flex-direction: column; gap: 16px; padding-block: 18
 .view { display: flex; flex-direction: column; gap: 16px; }
 .view[data-tone="xe"] { --tone: var(--xe); --tone-soft: var(--xe-soft); }
 .view[data-tone="c13"] { --tone: var(--c13); --tone-soft: var(--c13-soft); }
+.view[data-tone="p31"] { --tone: var(--p31); --tone-soft: var(--p31-soft); }
+.readout.ph .v { font-size: 34px; color: var(--tone); }
+.formula { margin: 0; font: 400 13px/1.6 var(--f-mono); color: var(--muted); overflow-wrap: anywhere; }
 
 .panel {
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
@@ -148,6 +153,7 @@ td.strong { font-weight: 500; }
 .nname { color: var(--muted); font-weight: 400; }
 tr.tone-xe .nuc, tr.tone-xe td.strong { color: var(--xe); }
 tr.tone-c13 .nuc, tr.tone-c13 td.strong { color: var(--c13); }
+tr.tone-p31 .nuc, tr.tone-p31 td.strong { color: var(--p31); }
 
 .meta { margin: 0; font-size: 14px; }
 .meta b { font-weight: 600; font-family: var(--f-mono); }
@@ -284,6 +290,25 @@ footer.wrap { padding-block: 0 32px; color: var(--muted); font-size: 12px; }
         <p class="note" id="shift-note"></p>
       </div>
 
+      <div class="panel" id="ph-panel" hidden>
+        <h2>Intracellular pH from Pi</h2>
+        <div class="fields">
+          <div class="field-row">
+            <label for="in-pi">Pi shift from PCr</label>
+            <div class="input"><input id="in-pi" type="text" inputmode="decimal" autocomplete="off" value="4.90"><span class="unit">ppm</span></div>
+          </div>
+          <div class="field-row">
+            <label for="sel-pka">Constants</label>
+            <div class="input"><select id="sel-pka"></select></div>
+          </div>
+        </div>
+        <div class="readouts">
+          <div class="readout ph"><span class="k">pH</span><span class="v" id="out-ph">–</span></div>
+        </div>
+        <p class="formula" id="ph-formula"></p>
+        <p class="note">Measure the Pi peak relative to PCr. The curve is steepest, and most reliable, between about pH 6.2 and 7.2. Use the same constants as the papers you compare against, since the sets differ by a few hundredths of a pH unit.</p>
+      </div>
+
       <div class="panel">
         <h2 id="conv-label">Convert</h2>
         <div class="conv">
@@ -384,7 +409,7 @@ footer.wrap { padding-block: 0 32px; color: var(--muted); font-size: 12px; }
     { id: "13C", label: "¹³C", name: "Carbon", g: 10.708395, tone: "c13" },
     { id: "19F", label: "¹⁹F", name: "Fluorine", g: 40.078 },
     { id: "23Na", label: "²³Na", name: "Sodium", g: 11.262 },
-    { id: "31P", label: "³¹P", name: "Phosphorus", g: 17.235 },
+    { id: "31P", label: "³¹P", name: "Phosphorus", g: 17.235, tone: "p31" },
     { id: "129Xe", label: "¹²⁹Xe", name: "Xenon", g: 11.777, neg: true, tone: "xe" }
   ];
   const PRESETS = [
@@ -439,7 +464,32 @@ footer.wrap { padding-block: 0 32px; color: var(--muted); font-size: 12px; }
         { name: "Gln C5", ppm: 178.5 },
         { name: "Glu C5", ppm: 182.0 }
       ],
-      note: "Common labeling targets in ¹³C glucose or acetate infusion studies." }
+      note: "Common labeling targets in ¹³C glucose or acetate infusion studies." },
+    { id: "p31-brain", title: "³¹P brain", nuc: "31P", center: "PCr", digits: 2, pka: "petroff",
+      peaks: [
+        { name: "PE", ppm: 6.78 },
+        { name: "PC", ppm: 6.23 },
+        { name: "Pi", ppm: 4.84, approx: true },
+        { name: "GPE", ppm: 3.50 },
+        { name: "GPC", ppm: 2.94 },
+        { name: "PCr", ppm: 0 },
+        { name: "γ-ATP", ppm: -2.48 },
+        { name: "α-ATP", ppm: -7.52 },
+        { name: "NAD(H)", ppm: -8.26, approx: true },
+        { name: "UDPG", ppm: -9.78, approx: true },
+        { name: "β-ATP", ppm: -16.18, approx: true }
+      ],
+      note: "Referenced to PCr at 0 ppm. Pi moves with pH and β-ATP with free Mg²⁺, so their values here are typical, not fixed. PE and PC make up the PME peak, GPE and GPC the PDE peak." },
+    { id: "p31-muscle", title: "³¹P muscle", nuc: "31P", center: "PCr", digits: 2, pka: "muscle",
+      peaks: [
+        { name: "Pi", ppm: 4.90, approx: true },
+        { name: "GPC", ppm: 2.95 },
+        { name: "PCr", ppm: 0 },
+        { name: "γ-ATP", ppm: -2.48 },
+        { name: "α-ATP", ppm: -7.56 },
+        { name: "β-ATP", ppm: -16.26, approx: true }
+      ],
+      note: "Referenced to PCr at 0 ppm. Pi shifts toward PCr as the muscle acidifies during exercise, and can split into two peaks." }
   ];
 
   const $ = (s) => document.querySelector(s);
@@ -532,20 +582,50 @@ footer.wrap { padding-block: 0 32px; color: var(--muted); font-size: 12px; }
   function renderShifts() {
     const set = currentSet(), nuc = nucOf(set), f = freqOf(nuc), c = centerOf(set);
     $("#view-shifts").dataset.tone = nuc.tone || "";
-    $("#shift-meta").innerHTML = `${nuc.label} at <b>${fmt(f, 4)} MHz</b>, transmit on <b>${esc(c.name)}</b> (${fmt(c.ppm, 1)} ppm)`;
+    const dg = set.digits || 1;
+    $("#shift-meta").innerHTML = `${nuc.label} at <b>${fmt(f, 4)} MHz</b>, transmit on <b>${esc(c.name)}</b> (${fmt(c.ppm, dg)} ppm)`;
     $("#peaks").innerHTML = set.peaks.map((p) => {
       const on = p.name === c.name;
       return `<tr class="${on ? "on" : ""}">
         <th scope="row"><button type="button" class="peakbtn" data-peak="${esc(p.name)}" aria-pressed="${on}">${esc(p.name)}</button>${on ? '<span class="tx">TX</span>' : ""}</th>
-        <td class="num">${p.approx ? "≈ " : ""}${fmt(p.ppm, 1)}</td>
+        <td class="num">${p.approx ? "≈ " : ""}${p.ppm < 0 ? "−" : ""}${fmt(Math.abs(p.ppm), dg)}</td>
         <td class="num strong">${signedHz((p.ppm - c.ppm) * f)}</td>
       </tr>`;
     }).join("");
     $("#shift-note").textContent = set.note;
     $("#conv-label").textContent = `Convert at ${nuc.label}`;
+    const showPh = set.nuc === "31P";
+    $("#ph-panel").hidden = !showPh;
+    if (showPh && set.id !== phSetId) {
+      phSetId = set.id;
+      $("#sel-pka").value = set.pka;
+      const pi = set.peaks.find((p) => p.name === "Pi");
+      if (pi) $("#in-pi").value = pi.ppm.toFixed(2);
+    }
+    renderPh();
     renderConv();
     drawSpectrum();
   }
+
+  /* pH = pKa + log10((δ − δHA) / (δA − δ)), δ = Pi shift from PCr */
+  const PKA = {
+    muscle: { label: "Muscle consensus: 6.75, 3.27, 5.69", pKa: 6.75, ha: 3.27, a: 5.69 },
+    petroff: { label: "Brain, Petroff 1985: 6.77, 3.29, 5.68", pKa: 6.77, ha: 3.29, a: 5.68 },
+    degraaf: { label: "de Graaf textbook: 6.73, 3.27, 5.68", pKa: 6.73, ha: 3.27, a: 5.68 }
+  };
+  let phSetId = null;
+  $("#sel-pka").innerHTML = Object.entries(PKA).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join("");
+  function renderPh() {
+    const k = PKA[$("#sel-pka").value] || PKA.muscle;
+    const d = num($("#in-pi"));
+    let txt = "–";
+    if (Number.isFinite(d) && d > k.ha && d < k.a) txt = fmt(k.pKa + Math.log10((d - k.ha) / (k.a - d)), 2);
+    else if (Number.isFinite(d)) txt = "out of range";
+    $("#out-ph").textContent = txt;
+    $("#ph-formula").textContent = `pH = ${k.pKa} + log₁₀((δ − ${k.ha}) / (${k.a} − δ)). Valid for δ between ${k.ha} and ${k.a} ppm.`;
+  }
+  $("#in-pi").addEventListener("input", renderPh);
+  $("#sel-pka").addEventListener("change", renderPh);
 
   function renderConv() {
     const f = freqOf(nucOf(currentSet()));
@@ -591,7 +671,7 @@ footer.wrap { padding-block: 0 32px; color: var(--muted); font-size: 12px; }
     for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) {
       const tx = x(t).toFixed(1);
       out += `<line class="sp-tick" x1="${tx}" x2="${tx}" y1="${base}" y2="${base + 5}"/>`;
-      out += `<text class="sp-tl" x="${tx}" y="${base + 18}" text-anchor="middle">${+t.toFixed(1)}</text>`;
+      out += `<text class="sp-tl" x="${tx}" y="${base + 18}" text-anchor="middle">${String(+t.toFixed(1)).replace("-", "−")}</text>`;
     }
     out += `<text class="sp-unit" x="${W - padX}" y="${base + 32}" text-anchor="end">ppm</text>`;
     items.forEach((it) => {

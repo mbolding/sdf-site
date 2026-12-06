@@ -1,5 +1,5 @@
 // MRS Helper service worker: serve from cache first, refresh the cache in the background.
-const CACHE = "mrs-helper-v2";
+const CACHE = "mrs-helper-v3";
 const ASSETS = [
   "./",
   "./index.html",
