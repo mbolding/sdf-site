@@ -1,0 +1,60 @@
+Programming-Language Clock Concepts
+===================================
+
+2026-11-21
+
+Ideas for self-contained web clocks where each programming language's
+execution model or visual notation drives how time is computed and
+displayed:
+
+1. APL (APL Blackboard Clock): Renders time using Iverson's array
+primitives (24 60 60 ⊤ ⌊ ⎕TS), animates live array reshaping and
+reductions (⍳60 reshaped into 12 5 ⍴), and lets you toggle between
+classic blackboard math notation and executable APL.
+
+2. PostScript: Stack-based vector drawing (rotate, lineto, stroke)
+where each tick renders a fresh page with live operand stack and
+coordinate transformation matrix views.
+
+3. Smalltalk: Live object-oriented image where every element (Hand,
+Dial, Tick) is a message-receiving object you can inspect and message
+in real time (secondHand color: Color red).
+
+4. Erlang / Elixir: Concurrent actor model with three lightweight
+processes (Hours, Minutes, Seconds) passing tick messages (seconds ->
+minutes -> hours) alongside a live supervisor tree and mailbox view.
+
+5. Elm / FRP: Functional Reactive Programming modeling time as a
+continuous signal (Time.every 1000) piped through pure transformations
+(Signal -> Angle -> Svg) with a live dataflow graph.
+
+6. GLSL (Fragment Shader): Massively parallel GPU math where every
+pixel independently computes signed-distance-field (SDF) distances to
+the three hands from a single u_time uniform.
+
+7. AWK: Pattern-action stream processor feeding live epoch/ISO lines
+into pattern { action } rules and highlighting which rules fire on
+second, minute, and hour rollovers.
+
+8. SQL: Relational set algebra using a single recursive CTE (WITH
+RECURSIVE dial AS ...) joined against CURRENT_TIMESTAMP to generate an
+ASCII or SVG clock from pure tabular queries.
+
+9. Befunge-93Created by Chris Pressey in 1993 for the Amiga,
+deliberately designed to be as hard to compile as possible. Its p
+command lets a program rewrite its own grid.: 2D toroidal grid
+execution where you watch the instruction pointer physically walk
+around an ASCII loop (>, v, <, ^) to increment seconds, minutes, and
+hours.
+
+10. K / Q: Ultradense vector and financial tick-by-tick time-series
+notation (09:30:00.000) expressing the entire clock and rolling tick
+log in ~40 characters of ASCII primitives.
+
+11. Factor: Concatenative stack programming with quotations ([ ... ])
+and shuffle-free combinators (bi, tri, cleave) showing stack effects
+collapsing into clean dataflow pipelines.
+
+----------------------------------------------------------------------
+Originally posted at:
+https://markbolding.blogspot.com/2026/11/programming-language-clock-concepts.html

@@ -1,0 +1,29 @@
+Notation as a Tool of Thought, Kenneth E. Iverson
+=================================================
+
+2026-11-21
+
+Kenneth E. IversonIverson (1920–2004) created APL, first described in
+his 1962 book A Programming Language, and later J, the language whose
+home is jsoftware.com., "Notation as a Tool of Thought" (1979 ACM
+Turing Award Lecture)Published in Communications of the ACM 23(8),
+August 1980.
+
+http://www.jsoftware.com/papers/tot.htm[1]
+
+Five qualities of an effective notation:The lecture illustrates each
+of these qualities with examples written in APL. This note has no
+number, which is the difference between a margin note and a sidenote.
+
+  * Ease of expressing constructs arising in problems
+  * Suggestivity
+  * Subordination of detail
+  * Economy
+  * Amenability to formal proofs
+
+Links:
+[1] http://www.jsoftware.com/papers/tot.htm
+
+----------------------------------------------------------------------
+Originally posted at:
+https://markbolding.blogspot.com/2026/11/notation-as-tool-of-thought-kenneth-e.html

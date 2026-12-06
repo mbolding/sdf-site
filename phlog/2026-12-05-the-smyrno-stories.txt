@@ -1,0 +1,843 @@
+The Smyrno Stories
+2026-12-05
+
+==================
+
+Four stories set on Smyrno, a backwater world in the Foundation
+milieu, about the keepers of its small library: The Archivist of
+Smyrno, The Second Calculation, The Seventh Day, and The Cataloguer.
+
+                               * * *
+
+The Archivist of Smyrno
+=======================
+
+In the three hundred and fourteenth year of the Foundation Era, when
+the Empire was already a half-remembered grievance in the spiral arm
+and the Foundation's traders had begun to wear their atomic amulets
+like crown jewels, an old man named Ulrich Vey kept the records on
+Smyrno.
+
+Smyrno was nothing. A waystation world, the kind of place mentioned in
+shipping manifests and nowhere else, orbiting a yellow star whose name
+had been forgotten twice over. It had been a minor Imperial garrison,
+then a minor Foundation client, then nothing in particular. The
+library at Smyrno held seventeen thousand books, most of them
+duplicates, and Ulrich Vey was its only keeper.
+
+He was eighty-two years old when the trader came.
+
+The trader's name was Hober Pellin, and he wore the collar-clasp of a
+Master Trader of the Foundation, which was meant to impress. It did
+not impress Ulrich, who had outlived three such Master Traders already
+and had concluded that the cut of the cloth varied more than the men
+inside it.
+
+"I am told," Pellin said, settling into the reading chair with the
+easy assumption of a man who had never been refused a chair, "that you
+have a complete run of the Imperial Survey Reports. Volumes one
+through forty."
+
+"I have volumes one through thirty-nine," said Ulrich. "The fortieth
+was lost during the Anacreonian raids in 247."
+
+"A pity."
+
+"Not particularly. The fortieth volume concerned tax assessments in
+the Sirius Sector. It was tedious even when it was current."
+
+Pellin smiled, the practiced smile of a man selling something. "I'd
+like to purchase volumes one through thirty-nine."
+
+Ulrich did not answer at once. He was looking at the trader's hands,
+which were soft, and at the trader's boots, which were not. The boots
+had walked. The hands had not lifted anything heavier than a stylus in
+a decade.
+
+"They are not for sale," Ulrich said.
+
+"Everything is for sale, archivist. I represent interests on Terminus
+that would pay you enough to retire to any of a dozen pleasant worlds.
+You could end your days under a sun that doesn't flicker."
+
+"My sun does not flicker."
+
+"Your sun is a variable, sir. I checked."
+
+Ulrich conceded this with a small inclination of the head. "It
+flickers on a scale of millennia. I will not live to see it."
+
+Pellin leaned forward. "Let me speak plainly. The Foundation is
+consolidating its historical archives. The Seldon Plan, you
+understand, requires a complete picture. We are gathering what
+survives of the Imperial record. Smyrno's collection is, frankly, an
+embarrassment of riches that no one on Smyrno appreciates. We will
+preserve it. We will study it. We will make it useful."
+
+"It is useful here."
+
+"To whom?"
+
+Ulrich considered the question seriously, which was not what Pellin
+had expected. The old man rose, slowly, and walked to the window.
+Smyrno's small city, which was really a town pretending, lay below in
+the dust-colored afternoon. A woman was leading a pack-animal down the
+main street. Two children were arguing about something near the
+fountain.
+
+"There is a boy," said Ulrich, "who comes here on the seventh day of
+every week. He is fourteen. His mother is a metalworker and his father
+is dead. He reads the history of the Trantorian succession. He does
+not know why. He cannot tell you why. He reads it because it is here
+and because no one has told him he cannot. Last year he asked me what
+a senator was, and I told him, and he thought about it for a long
+time, and then he asked me whether senators ever lied. I told him
+often. He thought about that too. I do not know what will become of
+this boy. Perhaps nothing. Perhaps he will be a metalworker like his
+mother. But he comes on the seventh day, and the books are here, and
+that is what they are for."
+
+Pellin was quiet for a moment. Then he said, "That is sentiment,
+archivist. The Plan does not run on sentiment."
+
+"No," said Ulrich. "I have read what is written about the Plan. It
+runs on very large numbers. Quintillions of human beings, reduced to
+statistics, predicted in the aggregate. I am told this is a great
+achievement, and perhaps it is. But the Plan does not know about the
+boy. The Plan cannot know about the boy. He is too small. He is one of
+the rounding errors."
+
+"The rounding errors do not matter."
+
+"Then neither do the books, to the Plan. So leave them with the
+rounding errors who use them."
+
+Pellin sat back. He was, despite himself, beginning to enjoy the
+conversation. "You know I can simply have them taken. Smyrno is a
+Foundation tributary. A word from Terminus and your library is crated
+up by tomorrow evening."
+
+"Yes," said Ulrich. "I know."
+
+"Then why are we negotiating?"
+
+The old man turned from the window. His eyes were pale and very tired
+and not at all afraid. "Because you came in person, Master Trader. You
+did not send a requisition order. You came yourself, across forty
+parsecs, to ask an old man for permission. I have been wondering why.
+I think it is because somewhere in you there is still the suspicion
+that asking matters. That is a good suspicion. I would not want to
+talk you out of it."
+
+Pellin was silent a long time.
+
+Then he stood, and he bowed, very slightly, with the stiffness of a
+man who had not bowed in a long time and was surprised to find he
+remembered how.
+
+"I will report," he said, "that the volumes were unrecoverable. Lost
+in a fire, perhaps. The fortieth has been lost for a century. The
+others can join it on paper."
+
+"Thank you," said Ulrich.
+
+"Don't thank me. I am told the Plan accounts for men like me as well.
+I am, presumably, doing exactly what was predicted. It is a bleak
+thought."
+
+"Or a comforting one. It depends on the day."
+
+Pellin paused at the door. "The boy. Does he have a name?"
+
+"Many of them do."
+
+"That is not an answer."
+
+"No," said Ulrich. "It is not."
+
+The trader laughed, once, and went out into the dust-colored
+afternoon, and Smyrno's small sun, which flickered only on a scale of
+millennia, shone down on the library and the fountain and the two
+arguing children and the woman with her pack-animal, all of them
+rounding errors, all of them, for the moment, entirely safe.
+
+                               * * *
+
+The Second Calculation
+======================
+
+Dr. Yala Mern was forty-one years old when she discovered that Hari
+Seldon had been wrong.
+
+She did not announce it. She did not, in fact, do anything for several
+days except sit at her terminal in the Time Vault Annex on Terminus
+and look at the equations and feel, quite distinctly, the sensation of
+her career ending.
+
+The Annex was the building where psychohistorians of the Second
+Century did their unglamorous work. The Vault itself, with its
+periodic visitations from the Seldon recording, was three hundred
+meters away and was tended by older, more decorated mathematicians.
+The Annex handled the maintenance: the recalibrations, the
+verifications, the patient and unending checking of the Plan against
+the actual unfolding of history. It was understood among the staff
+that one did not find errors in the Plan. One found errors in one's
+own work, which one corrected, after which the Plan was once again
+seen to be correct.
+
+Yala had been finding errors in her own work for nineteen years. She
+was good at it. She had been promoted twice for it.
+
+The thing she was looking at now was not an error in her own work.
+
+She checked it for six days. She checked it on three different
+machines and once, on the seventh day, with a stylus and paper, the
+way her grandmother had taught her, because there was a kind of truth
+that only emerged when the hand was involved. The answer was the same
+each time. The Seldon equations, as recorded and transmitted and
+revered for two hundred and eleven years, contained a term that had
+been transcribed incorrectly. Not catastrophically. Not visibly. The
+error was small enough that it had not, in two centuries, produced a
+deviation large enough to flag. But it was there, and it was real, and
+it meant that every prediction made since the Founding had been very
+slightly wrong, and that the cumulative drift, projected forward
+another seven hundred and eighty-nine years to the end of the Plan,
+would place the Second Galactic Empire approximately four hundred
+light-years from where Seldon had said it would be, and approximately
+sixty years late.
+
+Sixty years was nothing on the scale of the Plan. Four hundred
+light-years was nothing. The Plan would still work. A Second Empire
+would still rise. The thirty-thousand-year interregnum would still be
+compressed to one thousand.
+
+But it would not be Seldon's Empire. It would be a different one, in a
+different place, founded by different people. And the difference was
+Yala's. The difference belonged to her, and to whoever she told, and
+to no one else in the history of the human species.
+
+On the eighth day she went to see Director Forell.
+
+Forell was sixty-three and had the careful, slightly haunted look of a
+man who had spent his life in proximity to a sacred text. His office
+was lined with bound volumes of the Plan's projections, each one a
+snapshot from a different decade, each one slightly different from its
+neighbors in ways that were officially attributed to refinement and
+unofficially attributed to the fact that even Seldon's mathematics
+required a certain amount of nudging to keep up with reality.
+
+She told him. She showed him the equations. She watched his face as he
+worked through them, and she saw the moment he understood, which was
+not a moment of shock but of recognition, as though he had been
+waiting for this his whole life and was relieved that it had finally
+come.
+
+"How long have you known?" he asked.
+
+"Eight days."
+
+"Who else?"
+
+"No one."
+
+He nodded slowly. He got up and walked to the window. The window faced
+east, toward the Vault. He stood looking at it for a long time.
+
+"Do you know," he said at last, "what would happen if we corrected
+this?"
+
+"The projections would shift. The Empire would arise approximately
+four hundred light-years from the predicted location, sixty years
+later than planned. The intermediate predictions would all need to be
+recomputed. The Encyclopedia entries that depend on the trajectory
+would need revision. There would be," she paused, "considerable
+disruption."
+
+"Yes. There would be considerable disruption. And do you know what
+would happen if we did not correct it?"
+
+She had thought about this. She had thought about little else for
+eight days. "The Empire would still arise. In a different place. At a
+slightly different time. Founded by people who do not yet exist, on a
+world that is currently uninhabited, or perhaps inhabited by a few
+thousand farmers who have no idea what is coming. The Plan would
+succeed. It would simply succeed differently than Seldon predicted."
+
+"And the difference between these two outcomes, Dr. Mern, is what?"
+
+She opened her mouth, and then she closed it.
+
+Forell turned from the window. His eyes were kind, which she had not
+expected.
+
+"I will tell you something," he said, "that is not in any document,
+and that you will not find in any archive, and that I will deny if you
+ever repeat it. The error you have found is not new. It was found in
+the year 47, by a woman named Indbur, who was not a Mayor but a
+mathematician. It was found again in the year 112, by a man named
+Sennett. It was found in 156, in 174, in 198, and most recently in
+203, by a young man named Korell who is now, I believe, a senior
+administrator on Anacreon and has a daughter and a small garden and
+does not, so far as I know, ever think about psychohistory anymore."
+
+She stared at him.
+
+"Each of them," Forell said, "came to this office, or its equivalent,
+and showed their findings to whoever sat in this chair. And each of
+them was told what I am about to tell you, which is that the error is
+real, and the error is known, and the error will not be corrected."
+
+"Why?"
+
+"Because the Plan, Dr. Mern, is not a prediction. Or rather, it is a
+prediction, but that is not what it is for. The Plan is a story that
+human beings tell themselves about the future, in order to make the
+future bearable. Seldon understood this. I think Seldon understood it
+better than he ever wrote down. The specific coordinates of the Second
+Empire do not matter. The specific date does not matter. What matters
+is that there are coordinates, and a date, and a story that connects
+this moment to that one, and that the story is precise enough to be
+believed and vague enough to absorb the friction of reality. If we
+correct the error, we do not produce a more accurate Plan. We produce
+a Plan that has been corrected, which is to say, a Plan that can be
+corrected, which is to say, a Plan that is no longer the Plan."
+
+She sat for a long time.
+
+"Then why," she said, "do you tell me? Why not let me publish, and
+discredit myself, and disappear like the others?"
+
+"Because the others did not publish. They came here, as you came here,
+and they showed their work, as you showed yours, and they understood,
+as I hope you will understand, that the discovery is its own reward.
+You have done a thing that perhaps two dozen human beings have ever
+done. You have looked at the Plan and seen it whole, and seen the flaw
+in it, and understood that the flaw does not matter. That is a kind of
+knowledge, Dr. Mern. It is not a knowledge that can be shared. But it
+is a knowledge that can be kept."
+
+He sat down again, behind his desk, and folded his hands.
+
+"There is a position open," he said, "for a senior verification
+analyst. The salary is considerable. The work is quiet. The window
+faces the Vault. I will be retiring in nine years, and when I do, I
+will recommend my successor. I have been waiting, frankly, to find
+her."
+
+Yala Mern looked at him.
+
+She thought about the four hundred light-years, and the sixty years,
+and the people who did not yet exist on a world that was currently
+growing wheat. She thought about her grandmother, and the stylus, and
+the kind of truth that only emerged when the hand was involved.
+
+She thought: there will be a girl, eight hundred years from now, on a
+world that Seldon never named, who will look up at a sky full of an
+empire that was not predicted, and she will not know that I existed,
+and she will not know that I chose this, and the not-knowing will be
+the gift.
+
+"I accept," she said.
+
+Forell smiled, very slightly, and reached into his desk, and took out
+a bottle of wine that was older than either of them, and poured two
+glasses.
+
+"To the second calculation," he said.
+
+"To the second calculation," she said.
+
+And outside the window, the Vault stood in the afternoon light,
+exactly where Seldon had built it, exactly where it would always be,
+predicting a future that would not arrive, and would arrive anyway,
+and would be, in the end, close enough.
+
+                               * * *
+
+The Seventh Day
+===============
+
+The boy's name was Tomar Kell, and he was fourteen years old when the
+Master Trader came to Smyrno, and fifteen when Ulrich Vey died.
+
+He learned about the trader's visit from Ulrich himself, who told him
+the story on a seventh day in the late autumn, when the dust had
+settled into the streets and the variable sun was doing what it did in
+autumn, which was to flicker just perceptibly at the edge of vision,
+like a candle in a room with a draft. They were sitting in the reading
+alcove at the back of the library, where the oldest books were kept,
+and Ulrich had been quiet for a long time before he began.
+
+"A man came here last spring," Ulrich said. "While you were away with
+your mother at the foundry in Calgan."
+
+"What sort of man?"
+
+"A trader from the Foundation. He wanted to take the Imperial Survey
+Reports."
+
+Tomar looked up. He had been reading volume nineteen, which concerned
+the agricultural census of the Outer Sirian worlds in the year 11,892
+of the Galactic Era, and which he found, despite himself, fascinating,
+because it described a kind of grain that had been grown on a planet
+that no longer existed and that had tasted, according to the surveyor,
+"like sweet smoke and old paper."
+
+"Did you give them to him?"
+
+"No."
+
+"Why not?"
+
+Ulrich considered the question for a long time. He was very old by
+then, and the consideration of questions had become, for him, a kind
+of slow ceremony, like the lighting of lamps.
+
+"Because of you," he said at last.
+
+Tomar did not understand this, and Ulrich did not explain it, and they
+sat in the alcove until the sun went down and the lamps came on of
+themselves, the old Imperial lamps that had been installed when the
+library was new and that had not failed once in two hundred and
+seventy years.
+
+Ulrich died in the spring. He left no family, because he had outlived
+all of them, and he left no will, because he had nothing to leave. The
+library belonged to the town, which is to say it belonged to no one,
+and for three weeks after the funeral it stood closed, and the dust
+gathered on the reading tables, and the boy Tomar Kell walked past it
+twice a day on his way to and from the foundry where he was now
+apprenticed to his mother, and did not go in.
+
+On the fourth seventh day after the funeral, he went in.
+
+The lamps came on when he entered, the way they always had. The books
+were where they had always been. The reading chair where Ulrich had
+sat for forty-one years was empty, and Tomar did not sit in it. He sat
+in his own chair, the small one by the window, and he opened volume
+nineteen, and he read about the grain that tasted like sweet smoke and
+old paper, and he understood, sometime during the reading, that he was
+now the keeper of the library at Smyrno, and that no one had appointed
+him, and no one would, and that this was how it had always worked and
+how it would continue to work until it didn't.
+
+He was fifteen years old.
+
+He kept it for sixty-three years.
+
+In that time the Foundation rose and consolidated and rose again.
+Three Mayors came and went on Terminus, and a man called the Mule
+appeared and disappeared, and the Plan was said to have been broken
+and then to have been mended, and Smyrno was visited four more times
+by Master Traders, none of whom asked about the library. The variable
+sun flickered, on its scale of millennia, exactly as Ulrich had said
+it would.
+
+Tomar married a woman named Sefra who was a baker, and they had two
+daughters, neither of whom was interested in books, which Tomar
+accepted as the way of things. He worked at the foundry until he was
+forty, and then he worked at the library full-time, supported by a
+small stipend from the town council that had been arranged, somehow,
+by a clerk who had read the histories as a child and who remembered
+the old man Ulrich with something like reverence. The clerk was named
+Pell, and he and Tomar were friends until Pell's death in the year of
+the second Mule.
+
+Tomar Kell did three things in his life that mattered, although he
+never knew that any of them mattered.
+
+The first was that, in the year he was thirty-one, he taught a child
+named Bren Andariu to read. Bren was the son of a tinker, and was
+thought to be slow, and was in fact not slow but only very quiet, and
+Tomar, who recognized the quietness because it was his own, sat with
+the child for two hours every seventh day for a year and a half, and
+at the end of that time Bren could read anything in the library, and
+did. Bren grew up to be a physician, and traveled, eventually, to
+Anacreon, and from Anacreon to Terminus, and on Terminus he wrote a
+treatise on the diseases of the spine that was used in medical schools
+for four hundred years and that saved, in aggregate, perhaps a hundred
+and forty thousand lives. Tomar never knew this. Bren wrote to him
+twice, but the letters arrived after Tomar's death, and were filed by
+Tomar's daughter, who could not read them, in a box that was
+eventually donated, with the rest of the library, to a regional
+archive on Smyrno's larger neighbor, where they remain.
+
+The second was that, in the year he was forty-eight, a young woman
+came to the library. She was a graduate student in history at the
+University of Terminus, and she was working on a dissertation about
+the persistence of pre-Foundation administrative records in the
+Periphery, and she had heard, somewhere, that Smyrno had a complete
+run of the Imperial Survey Reports. She had heard correctly. She spent
+three months in the library, and Tomar set out the volumes for her
+each morning and put them away each evening, and on the day she left
+she thanked him, and he said that it had been his pleasure, which was
+true. Her dissertation was undistinguished. But fourteen years later
+she became the senior archivist of the Foundation Library on Terminus,
+and in that capacity she made a single decision, in the year of the
+third Seldon Crisis, that resulted in the preservation of certain
+Imperial records that would otherwise have been destroyed during a
+politically motivated purge. The records included the original
+transcripts of the Treaty of Anacreon, without which the legal basis
+for the Foundation's later expansion into the Sayshell Sector would
+have been substantially weakened, and the expansion delayed by perhaps
+eleven years. The young woman's name was Lera Vask. She thought of
+Tomar, sometimes, when she was very tired.
+
+The third was that, in the last year of his life, when he was
+seventy-eight and his hands had begun to shake, Tomar wrote a letter.
+He wrote it slowly, over the course of a week. He addressed it to no
+one in particular, and he sealed it, and he placed it in volume
+nineteen of the Imperial Survey Reports, between the page describing
+the grain that tasted like sweet smoke and the page describing the end
+of that world's atmosphere. He did not tell anyone he had done this.
+He did not expect anyone to find it.
+
+The letter said:
+
+    To whoever finds this:
+
+    I have been the keeper of the library at Smyrno for sixty-two
+    years. Before me there was Ulrich Vey, who was the keeper for
+    forty-one years, and before him a woman named Adra Onn, who was
+    the keeper for thirty, and before her there were others, going
+    back, the records say, to the founding of the town in the late
+    Imperial period.
+
+    None of us were appointed. We chose the work, or the work chose
+    us, which is the same thing said differently.
+
+    I do not know if anyone will read this. I do not know if the
+    library will still be here, or if Smyrno will still be here, or if
+    anyone in the galaxy will still read books at all. I have heard
+    that on Terminus they have machines that hold all the books at
+    once, and that no one needs a keeper anymore. Perhaps that is
+    true. Perhaps it is better that way. I do not know.
+
+    But I want to say this, in case anyone reads it, in case it
+    matters:
+
+    When I was a boy, an old man named Ulrich let me come to this
+    library on the seventh day of every week. He did not have to. He
+    did not know me. He did not know what I would become, which was,
+    in the end, only another keeper, in the same town, in the same
+    chair. But he let me read, and he answered my questions, and once,
+    when a Master Trader from the Foundation came to take the books
+    away, he refused him, and he refused him because of me, although I
+    did not know that at the time and did not believe it for many
+    years afterward.
+
+    I do not know what the Plan is for. I have read about it. I have
+    read what Seldon wrote, and what others wrote about Seldon, and I
+    have understood perhaps a hundredth part of it. The Plan is for
+    the galaxy, and the galaxy is very large, and I am one man in one
+    library on one small world that does not appear, so far as I have
+    been able to determine, in any of Seldon's equations.
+
+    But I want to record, here, in case it is useful: the seventh day
+    matters. The old man matters. The boy matters. The book that no
+    one has read in two hundred years matters, because someone may yet
+    read it, and may be changed by it, and may go on to do a thing
+    that no one expected, in a place that no one predicted, for
+    reasons that no equation will ever capture.
+
+    I have been a rounding error all my life. It has been enough.
+
+    Tomar Kell
+    Keeper of the Library at Smyrno
+    In the four hundred and twelfth year of the Foundation Era
+
+The letter was never found.
+
+Volume nineteen of the Imperial Survey Reports, along with the rest of
+the Smyrno collection, was transferred to the regional archive on
+Smyrno's larger neighbor in the year 487 F.E., and from there to a
+deep-storage facility on Anacreon in 612, and from there, in 891, to
+the Galactic Library on Trantor, which had been rebuilt by then, and
+which would in the fullness of time become the Library of the Second
+Empire.
+
+The letter was still in the book.
+
+It is still in the book.
+
+It has not, as of this writing, been read.
+
+But it is there. It is there, and the variable sun on Smyrno still
+flickers on its scale of millennia, and the library still stands, and
+on the seventh day of every week a child still comes, sometimes, to
+read.
+
+                               * * *
+
+The Cataloguer
+==============
+
+Adra Onn came to Smyrno in the year 173 of the Foundation Era, which
+was also the seventy-fourth year of her life, although she did not
+look it and did not feel it and did not, as a matter of policy,
+mention it.
+
+She came on a freighter out of Konom, with two crates of personal
+effects and a cataloguing license issued by the Imperial University at
+Santanni. The license was forty-one years out of date. The Imperial
+University at Santanni had ceased to exist in 149, when the
+Anacreonian secession swept through the Periphery and the university's
+faculty, those who survived, scattered to whatever worlds would have
+them. Adra had been one of the lucky ones. She had been visiting her
+sister on Lyonesse when the troops arrived in Santanni, and so she had
+not been in the library when it burned, and so she had not died with
+her colleagues, and so she had spent the next twenty-four years
+carrying around a license that no one would honor and a grief that no
+one wanted to hear about.
+
+She had been a cataloguer. That was what the license said. In practice
+she had been something more particular: she had been the woman who
+decided, when a book came into the Santanni collection, what it was
+about. This was harder than it sounded. A book might claim to be about
+agriculture and in fact be about politics. A book might claim to be a
+history and in fact be a confession. A book might be one thing on its
+surface and another thing underneath, and if you catalogued it
+wrongly, no one would ever find it again, because no one would ever
+know to look. Adra had been very good at her job. She had catalogued,
+by her own count, somewhere over forty thousand books, and she
+remembered most of them, and she had been, in the small world of
+Imperial library science, something close to famous.
+
+None of which mattered on Smyrno.
+
+The keeper of the library at Smyrno, when she arrived, was a man named
+Hess Cordan, who was sixty and tired and who had been waiting for
+someone like her for longer than he could remember. He met her at the
+spaceport, looked at her license, looked at her, and said, "You're
+old."
+
+"I am."
+
+"How long have you got?"
+
+"I don't know. Some years."
+
+"Will you stay?"
+
+"If the work is here, I will stay."
+
+He nodded. He took one of her crates, although it was heavy and he
+should not have been lifting it, and he led her into the town. He did
+not show her a place to live. He showed her the library.
+
+It was smaller than she had expected. Smyrno was a smaller world than
+she had expected. The library held perhaps nine thousand volumes,
+which was a tenth of what Santanni had held, and the cataloguing was,
+she saw at once, a disaster. It had been done by three different
+keepers across two centuries, in three different systems, none of them
+compatible, and no one had ever reconciled them. There were books that
+appeared in the catalogue under two names. There were books that
+appeared in the catalogue but not on the shelves. There were books on
+the shelves that did not appear in the catalogue at all, including,
+she discovered later, a complete first edition of the Lyonesse Codex,
+which had been sitting unmarked on a low shelf in the back room since
+the year 89.
+
+"This will take," she said, "twenty years."
+
+"I have eight," said Hess Cordan. "Perhaps ten."
+
+"Then I will start with the parts you can see."
+
+She started the next morning.
+
+She lived for a while in a rented room above a dry-goods store, and
+then, after the first winter, in the small apartment behind the
+library that had been built for the keeper and that Hess Cordan, who
+lived with his sister, had never used. The apartment had two windows
+and a stove and a bed and a chair, and Adra found that she did not
+need anything else, although she had once, in another life, owned a
+great many things.
+
+She catalogued.
+
+She catalogued for twenty-nine years.
+
+In the first year she handled the obvious problems: the duplicate
+entries, the missing books, the misshelvings. In the second year she
+began the systematic survey, working shelf by shelf, opening each book
+and reading enough of it to understand what it was actually about,
+which was not always what its title or its previous catalogue entry
+suggested. In the fourth year she discovered the Lyonesse Codex. In
+the seventh year she discovered a forged Imperial decree from the
+reign of Stannel VI, bound into the back of an agricultural treatise,
+which she set aside in a locked drawer and did not mention to anyone,
+because she was not sure who would want to know about it and she was
+not sure what they would do if they did. In the eleventh year Hess
+Cordan died, and she became the keeper, although no one formally
+appointed her, because by then no one could remember who had appointed
+Hess.
+
+She did not change her habits. She catalogued in the morning and
+tended the library in the afternoon and read in the evening. She had
+no children and no family and no particular friends, although she was
+friendly with the baker, who left her bread on the windowsill twice a
+week and would not accept payment, and with a woman named Mira who
+repaired clocks and who came to the library on rainy days to read the
+old astronomical tables and who did not, ever, want to be talked to.
+
+Adra Onn understood that she was building something that no one would
+notice.
+
+She had understood this since the beginning. The catalogue, when it
+was finished, would not be admired. It would not be praised. No
+scholar would arrive from Terminus to study her work, because no
+scholar on Terminus knew or cared that the work was being done. The
+catalogue would simply, quietly, exist. It would make the library
+findable. It would mean that a person who came in looking for a book
+on, say, the metallurgy of the Late Empire would be able to find such
+a book, if the library held one, instead of standing helplessly in
+front of nine thousand volumes and giving up.
+
+This, Adra had decided, was enough.
+
+She had decided it carefully, over a period of years, because she had
+once wanted other things. She had wanted, in Santanni, to write a
+great work on the principles of subject classification, which she had
+begun and which had burned with the rest. She had wanted to be
+remembered. She had wanted her name on a book, in a catalogue,
+somewhere, so that some future cataloguer would open the book and see
+her name and know that she had existed. None of this was going to
+happen now. The book was ash. Her name would not be on anything. When
+she died, the catalogue would carry no signature, because the
+catalogue was not the kind of document that carried signatures. It
+would simply be the catalogue of the library at Smyrno, made by
+whoever had made it, used by whoever needed it.
+
+She had wept about this, in the first year. She had wept in the second
+year too. By the fifth year she had stopped weeping, and by the tenth
+year she had begun, sometimes, to feel a kind of quiet pleasure in the
+anonymity, as though she were dissolving slowly into the work itself,
+as though the catalogue were absorbing her in a way that was not
+exactly death but was not exactly not-death either.
+
+In the year 197, when she was ninety-eight, a young man came to the
+library. He was perhaps twenty. He had been hired by the town as an
+assistant to the keeper, although Adra had not asked for an assistant
+and did not particularly want one. His name was Ulrich Vey.
+
+He was not impressive. He was thin and pale and stuttered slightly
+when he was nervous, which was most of the time. He had read, he told
+her, a great many books, but when she asked him which books, he could
+only remember three, and one of them was a children's adventure story
+about pirates on the Sirian seas. She nearly sent him away.
+
+She did not send him away.
+
+She kept him for a reason she could not, at first, articulate. He was
+useless for the cataloguing, because he could not read fast enough and
+could not, when he had read, summarize accurately what he had read. He
+was useless at the desk, because he was afraid of the patrons, the few
+that there were. He was useless at shelving, because he kept stopping
+to read whatever book he was holding.
+
+But he stopped to read.
+
+That was the thing. That was, Adra realized one afternoon in her
+ninety-ninth year, watching him stand in the back stacks holding an
+open volume of Imperial poetry with an expression of complete
+absorption, the thing that mattered. The young man was not a
+cataloguer and would never be a cataloguer. But he was a reader, in a
+deeper and stranger sense than she had ever quite been a reader
+herself. He would stand in the stacks and lose himself in a book, and
+then he would put the book back, and then an hour later he would walk
+past the same shelf and pull down a different book and lose himself
+again. He was not building anything. He was not progressing toward
+anything. He was simply, continuously, reading, and the library,
+around him, seemed to settle into a kind of quiet rightness when he
+was in it that it had not had before.
+
+She thought about her catalogue.
+
+She thought about the long arc of her work, the careful and necessary
+work, the work that would make the library findable. The work that was
+almost done. She had perhaps two years of cataloguing left, and then
+the great project would be complete, and she would die, probably soon
+afterward, because she had observed that people of her age often died
+soon after completing the great project of their lives, as though the
+project had been the thing holding them in place.
+
+And after that?
+
+After that, the catalogue would sit on its shelf, and someone would
+have to be the keeper of the library, and that someone would have to
+know not just where the books were but what the books were for. The
+catalogue could not teach that. The catalogue was a map. A map could
+tell you where things were. It could not tell you why to go.
+
+She began, in her ninety-ninth year, to teach Ulrich Vey.
+
+She did not teach him cataloguing, because he could not learn it. She
+taught him the library. She walked him through the stacks, shelf by
+shelf, and she told him what was on each shelf and why, and what the
+books on that shelf had to do with the books on the next shelf, and
+which of them were important and which were merely present, and which
+had been written by liars and which by fools and which by the rare
+honest soul who had managed, against the resistance of language and
+history, to say something true. She told him about the forged Imperial
+decree in the locked drawer. She told him about the Lyonesse Codex.
+She told him about the cataloguing systems she had inherited and the
+system she had built and why she had built it the way she had,
+although she did not expect him to understand the technical details
+and he did not.
+
+She taught him for three years.
+
+She did not finish the catalogue. She had thought she would have two
+years left after Ulrich came; she had ten. The cataloguing slowed. The
+teaching took more of her time than she had expected. There were
+perhaps four hundred volumes still uncatalogued when she died, in the
+year 207, at the age of one hundred and eight, in her chair in the
+back of the library with a book open on her lap.
+
+The book was a minor Imperial chronicle from the reign of Cleon II. It
+was not important. She had been reading it because it was Tuesday and
+on Tuesdays she read minor Imperial chronicles, as a matter of
+routine, and the routine had become, in her last years, the thing that
+held the days together.
+
+Ulrich Vey found her in the morning. He sat with her for an hour
+before he told anyone. He was forty-one years old and had been her
+assistant for ten years and was now, although no one had appointed him
+and he had not asked for it, the keeper of the library at Smyrno.
+
+He kept it for forty-one years.
+
+He never finished her catalogue. He tried, in the first decade after
+her death, but he was not a cataloguer and he knew he was not, and the
+four hundred remaining volumes sat uncatalogued through the rest of
+his life and through the lives of his successors, and they sit
+uncatalogued still, in the regional archive on Smyrno's larger
+neighbor, where the library was eventually transferred. They are
+waiting, in a sense, for someone to finish what Adra Onn began. No one
+ever has.
+
+But the rest of the catalogue, the eight thousand six hundred volumes
+she did complete, has been used continuously for nine hundred years.
+
+It is used now.
+
+A graduate student on Trantor, working in the Galactic Library of the
+Second Empire, will sometimes type a query into a search engine,
+looking for an obscure work of pre-Foundation provenance, and the
+search engine will return a result, and the result will lead her to a
+digital copy of a book that was once held at Smyrno, and the book will
+have a subject heading that was assigned to it in the year 184 by a
+woman whose name appears nowhere in the record, and the subject
+heading will be exactly right. The graduate student will not know
+this. She will only know that she found what she was looking for. She
+will think: how lucky, that I found it. She will not think about who
+made it findable.
+
+This is the nature of the work.
+
+Adra Onn understood it. She understood it as well as anyone has ever
+understood anything. And on her last Tuesday, reading the minor
+chronicle in her chair, with the variable sun coming in through the
+window and Ulrich Vey shelving books somewhere in the back, she was,
+by every measure that mattered to her, content.

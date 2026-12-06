@@ -1,5 +1,8 @@
 # mbolding's gemlog
 
+=> 2026-12-05-the-smyrno-stories.gmi 2026-12-05 The Smyrno Stories
+=> 2026-12-05-two-diner-stories.gmi 2026-12-05 Two Diner Stories
+=> 2026-12-05-test-post-4-dec-2026.gmi 2026-12-05 test post 4 Dec 2026
 => 2026-11-21-revisions.gmi 2026-11-21 REVISIONS
 => 2026-11-21-test.gmi 2026-11-21 test
 => 2026-11-17-meh.gmi 2026-11-17 meh.
