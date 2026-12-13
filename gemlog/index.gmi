@@ -1,10 +1,23 @@
 # mbolding's gemlog
 
+=> 2026-12-08-post.gmi 2026-12-08 ἀρχὴ γὰρ ἡ φύσις μᾶλλον τῆς ὕλης
 => 2026-12-05-the-smyrno-stories.gmi 2026-12-05 The Smyrno Stories
 => 2026-12-05-two-diner-stories.gmi 2026-12-05 Two Diner Stories
 => 2026-12-05-test-post-4-dec-2026.gmi 2026-12-05 test post 4 Dec 2026
+=> 2026-12-05-untitled-2.gmi 2026-12-05 Untitled
+=> 2026-12-05-untitled.gmi 2026-12-05 Untitled
+=> 2026-12-05-the-tuesday-window.gmi 2026-12-05 The Tuesday Window
+=> 2026-12-05-forge-world-bridgeport-why-bullard-machine-tools-b.gmi 2026-12-05 Forge World Bridgeport: Why Bullard Machine Tools Belong in Warhammer
+=> 2026-12-02-cheaha-state-park.gmi 2026-12-02 Cheaha State Park
 => 2026-11-21-revisions.gmi 2026-11-21 REVISIONS
 => 2026-11-21-test.gmi 2026-11-21 test
+=> 2026-11-21-untitled.gmi 2026-11-21 Untitled
+=> 2026-11-21-programming-language-clock-concepts.gmi 2026-11-21 Programming-Language Clock Concepts
+=> 2026-11-21-notation-as-a-tool-of-thought-kenneth-e-iverson.gmi 2026-11-21 Notation as a Tool of Thought, Kenneth E. Iverson
+=> 2026-11-20-pizza-wheelchair-tango.gmi 2026-11-20 pizza wheelchair tango
+=> 2026-11-19-tall-ships-at-the-dock.gmi 2026-11-19 Tall Ships at the Dock
+=> 2026-11-19-painted-brain-models.gmi 2026-11-19 Painted Brain Models
+=> 2026-11-19-alligator.gmi 2026-11-19 alligator 🐊
 => 2026-11-17-meh.gmi 2026-11-17 meh.
 => 2026-11-11-listening-in-the-woods.gmi 2026-11-11 Listening in the Woods
 => 2026-11-08-the-glassblower-of-hain.gmi 2026-11-08 The Glassblower of Hain
@@ -14,6 +27,7 @@
 => 2026-10-31-auto-biology.gmi 2026-10-31 Auto Biology
 => 2026-10-31-this-is-the-first-line.gmi 2026-10-31 this is the first line
 => 2026-10-31-test-30-oct-2026.gmi 2026-10-31 test 30 oct 2026
+=> 2026-10-31-rooting-a-cutting.gmi 2026-10-31 Rooting a Cutting
 => 2026-10-31-hello.gmi 2026-10-31 Hello, gopherspace
 
 => ../ Home
