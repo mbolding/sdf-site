@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming-Language Clock Concepts · mbolding</title>
+<style>
+body { font: 17px/1.6 Georgia, "Times New Roman", serif; max-width: 40em; margin: 2.5em auto; padding: 0 1.2em; color: #222; background: #fdfdfb; }
+a { color: #0b5cad; }
+header, footer, .date { font: 14px/1.5 -apple-system, system-ui, sans-serif; color: #777; }
+header { margin-bottom: 2em; } footer { margin-top: 3em; border-top: 1px solid #ddd; padding-top: 1em; }
+h1 { line-height: 1.25; margin-bottom: 0.2em; }
+blockquote { margin-left: 0; padding-left: 1em; border-left: 3px solid #ccc; color: #555; }
+.posts { list-style: none; padding: 0; } .posts li { margin: 0.4em 0; } .posts .date { margin-right: 0.8em; }
+@media (prefers-color-scheme: dark) {
+  body { color: #ddd; background: #16181d; } a { color: #8ab4f8; }
+  footer { border-color: #333; } blockquote { border-color: #444; color: #aaa; }
+}
+</style>
+</head>
+<body>
+<header><a href="./">mbolding's blog</a></header>
+<h1>Programming-Language Clock Concepts</h1>
+<p class="date">2026-11-21</p>
+<p>===================================</p>
+<p>2026-11-21</p>
+<p>Ideas for self-contained web clocks where each programming language's<br>
+execution model or visual notation drives how time is computed and<br>
+displayed:</p>
+<p>1. APL (APL Blackboard Clock): Renders time using Iverson's array<br>
+primitives (24 60 60 ⊤ ⌊ ⎕TS), animates live array reshaping and<br>
+reductions (⍳60 reshaped into 12 5 ⍴), and lets you toggle between<br>
+classic blackboard math notation and executable APL.</p>
+<p>2. PostScript: Stack-based vector drawing (rotate, lineto, stroke)<br>
+where each tick renders a fresh page with live operand stack and<br>
+coordinate transformation matrix views.</p>
+<p>3. Smalltalk: Live object-oriented image where every element (Hand,<br>
+Dial, Tick) is a message-receiving object you can inspect and message<br>
+in real time (secondHand color: Color red).</p>
+<p>4. Erlang / Elixir: Concurrent actor model with three lightweight<br>
+processes (Hours, Minutes, Seconds) passing tick messages (seconds -&gt;<br>
+minutes -&gt; hours) alongside a live supervisor tree and mailbox view.</p>
+<p>5. Elm / FRP: Functional Reactive Programming modeling time as a<br>
+continuous signal (Time.every 1000) piped through pure transformations<br>
+(Signal -&gt; Angle -&gt; Svg) with a live dataflow graph.</p>
+<p>6. GLSL (Fragment Shader): Massively parallel GPU math where every<br>
+pixel independently computes signed-distance-field (SDF) distances to<br>
+the three hands from a single u_time uniform.</p>
+<p>7. AWK: Pattern-action stream processor feeding live epoch/ISO lines<br>
+into pattern { action } rules and highlighting which rules fire on<br>
+second, minute, and hour rollovers.</p>
+<p>8. SQL: Relational set algebra using a single recursive CTE (WITH<br>
+RECURSIVE dial AS ...) joined against CURRENT_TIMESTAMP to generate an<br>
+ASCII or SVG clock from pure tabular queries.</p>
+<p>9. Befunge-93Created by Chris Pressey in 1993 for the Amiga,<br>
+deliberately designed to be as hard to compile as possible. Its p<br>
+command lets a program rewrite its own grid.: 2D toroidal grid<br>
+execution where you watch the instruction pointer physically walk<br>
+around an ASCII loop (&gt;, v, &lt;, ^) to increment seconds, minutes, and<br>
+hours.</p>
+<p>10. K / Q: Ultradense vector and financial tick-by-tick time-series<br>
+notation (09:30:00.000) expressing the entire clock and rolling tick<br>
+log in ~40 characters of ASCII primitives.</p>
+<p>11. Factor: Concatenative stack programming with quotations ([ ... ])<br>
+and shuffle-free combinators (bi, tri, cleave) showing stack effects<br>
+collapsing into clean dataflow pipelines.</p>
+<p>----------------------------------------------------------------------<br>
+Originally posted at:<br>
+<a href="https://markbolding.blogspot.com/2026/11/programming-language-clock-concepts.html">https://markbolding.blogspot.com/2026/11/programming-language-clock-concepts.html</a></p>
+<footer>Also in <a href="gopher://sdf.org/0/users/mbolding/phlog/2026-11-21-programming-language-clock-concepts.txt">gopherspace</a> and <a href="gemini://sdf.org/mbolding/gemlog/2026-11-21-programming-language-clock-concepts.gmi">Geminispace</a>.</footer>
+</body>
+</html>
