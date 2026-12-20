@@ -4,118 +4,487 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mbolding</title>
-<link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 <style>
-/* The clock by the name is drawn in the theme's colours and links to the clock gallery. */
-.masthead { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
-.masthead h1 { margin: 0; }
-.clock { flex: none; display: block; width: 3.4em; height: 3.4em; color: var(--text); }
-.clock svg { display: block; width: 100%; height: 100%; }
-.clock .face { fill: var(--surface); stroke: var(--rule); stroke-width: 2; }
-.clock .tick { stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
-.clock .hand { stroke: var(--text); stroke-linecap: round; }
-.clock .sec { stroke: var(--link); stroke-width: 1.5; stroke-linecap: round; }
-.clock .pin { fill: var(--link); }
-.pages { margin-top: 0.2em; }
+/* The homepage as a little black-and-white card stack: one card on screen at a time,
+   a shared background with arrows, a Go menu, and a message box. The rest of the site
+   keeps its own look; the Theme menu still picks the theme those pages use. */
+@font-face { font-family: "Pixelify"; src: url(fonts/pixelify-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Pixelify"; src: url(fonts/pixelify-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --ink: #000; --paper: #fff;
+  --ui: "Pixelify", "Chicago", "Charcoal", monospace;
+  --field: Geneva, Verdana, "DejaVu Sans", sans-serif;
+  /* 50% gray, the way a 1-bit screen does it */
+  --gray: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2' shape-rendering='crispEdges'%3E%3Crect width='2' height='2' fill='%23fff'/%3E%3Crect width='1' height='1' fill='%23000'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23000'/%3E%3C/svg%3E");
+  --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect width='4' height='4' fill='%23fff'/%3E%3Crect width='1' height='1' fill='%23000'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23000'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--gray); color: var(--ink); font: 13px/1.45 var(--field); image-rendering: pixelated; display: flex; flex-direction: column; min-height: 100vh; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+
+/* Menu bar */
+.menubar { display: flex; align-items: stretch; height: 24px; background: var(--paper); border-bottom: 1px solid var(--ink); font: 700 14px/24px var(--ui); position: relative; z-index: 10; user-select: none; }
+.menubar .m { position: relative; }
+.menubar .m > button { height: 24px; padding: 0 10px; background: none; border: 0; cursor: pointer; font: inherit; }
+.menubar .m > button[aria-expanded="true"] { background: var(--ink); color: var(--paper); }
+.menubar .logo svg { width: 16px; height: 16px; vertical-align: -3px; }
+.menubar .clocktext { margin-left: auto; padding: 0 10px; font-weight: 400; }
+.menu { position: absolute; top: 24px; left: 0; min-width: 12em; background: var(--paper); border: 1px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); list-style: none; margin: 0; padding: 2px 0; font: 400 14px/1.6 var(--ui); display: none; }
+.menu.open { display: block; }
+.menu li > button, .menu li > a { display: block; width: 100%; text-align: left; padding: 0 18px 0 22px; background: none; border: 0; cursor: pointer; text-decoration: none; position: relative; white-space: nowrap; }
+.menu li > button:hover, .menu li > a:hover, .menu li > button:focus-visible, .menu li > a:focus-visible { background: var(--ink); color: var(--paper); outline: none; }
+.menu li > [aria-checked="true"]::before { content: "\2713"; position: absolute; left: 6px; }
+.menu .sep { border-top: 1px dotted var(--ink); margin: 3px 0; }
+.menu kbd { float: right; font: inherit; margin-left: 2em; }
+
+/* The window holding the stack */
+.desk { flex: 1; display: flex; align-items: center; justify-content: center; padding: 18px 10px 24px; }
+.window { width: min(100%, 640px); background: var(--paper); border: 1px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+.titlebar { position: relative; height: 22px; border-bottom: 1px solid var(--ink); display: flex; align-items: center; justify-content: center;
+  background: repeating-linear-gradient(var(--paper) 0 3px, var(--ink) 3px 4px) center / calc(100% - 8px) 13px no-repeat, var(--paper); }
+.titlebar .t { background: var(--paper); padding: 0 10px; font: 700 14px/22px var(--ui); }
+.titlebar .close { position: absolute; left: 10px; top: 4px; width: 13px; height: 13px; border: 1px solid var(--ink); background: var(--paper); box-shadow: 0 0 0 2px var(--paper); }
+
+.stack { position: relative; height: 380px; overflow: hidden; }
+.card { position: absolute; inset: 0; padding: 18px 22px 54px; background: var(--paper); display: none; }
+.card.on { display: block; }
+.card.wipe { animation: wipe 0.32s steps(10) both; }
+.card.wipe.back { animation-name: wipeback; }
+@keyframes wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes wipeback { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.card.iris { animation: iris 0.36s steps(9) both; }
+@keyframes iris { from { clip-path: circle(0 at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+@media (prefers-reduced-motion: reduce) { .card.wipe, .card.iris { animation: none; } }
+
+h1, h2 { font-family: var(--ui); margin: 0; }
+h1 { font-size: 40px; line-height: 1; letter-spacing: 1px; }
+h2 { font-size: 22px; line-height: 1.1; margin-bottom: 10px; }
+.sub { font: 400 15px/1.4 var(--ui); margin: 6px 0 0; }
+.heart { width: 14px; height: 13px; vertical-align: -1px; }
+.caption { font: 400 12px/1.4 var(--field); }
+
+/* Shared background: card counter and the arrows */
+.bg { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; display: flex; align-items: center; gap: 6px; padding: 0 14px; border-top: 1px solid var(--ink); background: var(--paper); z-index: 2; }
+.bg .count { font: 400 13px var(--ui); margin-right: auto; }
+.navbtn { width: 38px; height: 32px; border: 0; background: none; cursor: pointer; padding: 0; display: grid; place-items: center; }
+.navbtn svg { width: 32px; height: 26px; }
+.navbtn:active svg, .navbtn.hilite svg { filter: invert(1); background: var(--ink); }
+
+/* Icon buttons, like a Home card's */
+.icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 14px 4px; margin-top: 6px; }
+.icon { display: flex; flex-direction: column; align-items: center; gap: 3px; text-decoration: none; padding: 4px 2px; border: 0; background: none; cursor: pointer; text-align: center; }
+.icon svg { width: 48px; height: 48px; }
+.icon span { font: 400 13px/1.15 var(--ui); padding: 0 3px; }
+.icon:hover span, .icon:focus-visible span { background: var(--ink); color: var(--paper); }
+.icon:focus-visible { outline: none; }
+.icon:active svg { filter: invert(1); background: var(--ink); }
+
+/* Round-rect buttons */
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.rr { display: inline-block; border: 1px solid var(--ink); border-radius: 10px; padding: 3px 16px; background: var(--paper); font: 700 14px/1.4 var(--ui); text-decoration: none; cursor: pointer; box-shadow: 1px 1px 0 var(--ink); }
+.rr:hover, .rr:focus-visible { outline: none; box-shadow: 1px 1px 0 var(--ink), inset 0 0 0 1px var(--ink); }
+.rr:active { background: var(--ink); color: var(--paper); }
+.rr.default { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+
+/* Scrolling fields */
+.field { border: 1px solid var(--ink); box-shadow: 1px 1px 0 var(--ink); background: var(--paper); padding: 6px 8px; font: 13px/1.5 var(--field); }
+.field.scroll { overflow-y: scroll; scrollbar-width: auto; scrollbar-color: var(--ink) var(--paper); }
+.field.scroll::-webkit-scrollbar { width: 16px; border-left: 1px solid var(--ink); background: var(--dots); }
+.field.scroll::-webkit-scrollbar-thumb { background: var(--paper); border: 1px solid var(--ink); }
+.field ul { list-style: none; margin: 0; padding: 0; }
+.field li { display: flex; gap: 10px; padding: 1px 0; border-bottom: 1px dotted var(--ink); }
+.field li:last-child { border-bottom: 0; }
+.field .date { font-variant-numeric: tabular-nums; flex: none; }
+.field a { text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.field a:hover, .field a:focus-visible { background: var(--ink); color: var(--paper); outline: none; }
+
+/* Home card */
+.homehead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.clock { flex: none; width: 74px; height: 74px; display: block; }
+.clock svg { width: 100%; height: 100%; display: block; }
+.clock .face { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.clock .tick { stroke: var(--ink); stroke-width: 3; }
+.clock .hand { stroke: var(--ink); }
+.clock .sec { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.clock .pin { fill: var(--ink); }
+.home .icons { margin-top: 34px; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); }
+.home .foot { position: absolute; left: 22px; bottom: 56px; right: 22px; }
+
+/* Blog card */
+.blog .field.scroll { height: 186px; margin: 8px 0 12px; }
+
+/* Elsewhere card */
+.away { display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; align-items: center; margin-top: 8px; }
+.away .rr { text-align: center; }
+
+/* Message box */
+.msgbox { width: min(100%, 640px); margin: 10px auto 0; display: flex; align-items: center; background: var(--paper); border: 1px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+.msgbox label { font: 700 12px var(--ui); padding: 0 8px; border-right: 1px solid var(--ink); align-self: stretch; display: flex; align-items: center; }
+.msgbox input { flex: 1; border: 0; outline: 0; font: 13px/1 var(--field); padding: 7px 8px; background: var(--paper); color: var(--ink); min-width: 0; }
+.desk { flex-direction: column; }
+
+@media (max-width: 520px) {
+  .stack { height: 520px; }
+  .card { padding: 14px 14px 54px; }
+  h1 { font-size: 32px; }
+  .icons { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
+  .icon svg { width: 40px; height: 40px; }
+  .blog .field.scroll { height: 270px; }
+  .away { grid-template-columns: 1fr; gap: 4px; }
+  .away .caption { margin-bottom: 8px; }
+  .menubar .clocktext { display: none; }
+}
+noscript .field { margin: 1em; }
 </style>
 </head>
 <body>
-<div class="masthead">
-  <div>
-    <h1>mbolding</h1>
-    <p class="tagline">I &#128151; SDF</p>
+
+<div class="menubar" role="menubar">
+  <div class="m"><button class="logo" aria-label="About this stack" aria-expanded="false" aria-haspopup="true"><svg id="logo" viewBox="0 0 16 16" shape-rendering="crispEdges"></svg></button>
+    <ul class="menu" role="menu">
+      <li><button data-go="home">About mbolding&hellip;</button></li>
+      <li class="sep"></li>
+      <li><a href="https://sdf.org">SDF Public Access UNIX</a></li>
+    </ul>
   </div>
-  <a class="clock" id="clock" href="https://web-clocks.mark-bolding.workers.dev" aria-label="The time; more clocks in the gallery">
-    <svg viewBox="0 0 100 100" aria-hidden="true">
-      <circle class="face" cx="50" cy="50" r="46"/>
-      <g id="ticks"></g>
-      <line class="hand" id="hour" x1="50" y1="50" x2="50" y2="27" stroke-width="5"/>
-      <line class="hand" id="min" x1="50" y1="50" x2="50" y2="14" stroke-width="3.5"/>
-      <line class="sec" id="sec" x1="50" y1="58" x2="50" y2="10"/>
-      <circle class="pin" cx="50" cy="50" r="3"/>
-    </svg>
-  </a>
-</div>
-<p class="small pages"><a href="now.html">Now</a> · <a href="uses.html">Uses</a></p>
-
-<div class="box">
-  <p class="title"><a href="blog/">Blog</a></p>
-  <p class="small">New posts, also as a <a href="gopher://sdf.org/1/users/mbolding/phlog/">phlog</a> in gopherspace and a <a href="gemini://sdf.org/mbolding/gemlog/">gemlog</a> in Geminispace.</p>
+  <div class="m"><button aria-expanded="false" aria-haspopup="true">Go</button>
+    <ul class="menu" role="menu" id="gomenu">
+      <li><button data-go="back">Back <kbd>~</kbd></button></li>
+      <li><button data-go="home">Home <kbd>H</kbd></button></li>
+      <li class="sep"></li>
+      <li><button data-go="prev">Prev <kbd>&larr;</kbd></button></li>
+      <li><button data-go="next">Next <kbd>&rarr;</kbd></button></li>
+      <li class="sep"></li>
+    </ul>
+  </div>
+  <div class="m"><button aria-expanded="false" aria-haspopup="true">Theme</button>
+    <ul class="menu" role="menu" id="thememenu" title="The look of the other pages on this site"></ul>
+  </div>
+  <span class="clocktext" id="clocktext"></span>
 </div>
 
-<h2>Here</h2>
-<ul class="links">
-  <li><a href="notes/">Notes</a> <span class="small">a notepad, a mind map, Mermaid diagrams</span></li>
-  <li><a href="toys/stipple.html">Stipple</a> <span class="small">a picture in dots, or one long line</span></li>
-  <li><a href="toys/minesweeper.html">Minesweeper</a> <span class="small">five looks, three sizes or your own</span></li>
-  <li><a href="toys/nonogram.html">Nonogram</a> <span class="small">a new picture puzzle every day</span></li>
-  <li><a href="calc/">Calc</a> <span class="small">a calculator, plus units, dates, stats, NMR and MRI</span></li>
-  <li><a href="toys/bloch.html">Bloch</a> <span class="small">spins tipping, fanning out and echoing</span></li>
-  <li><a href="toys/kspace.html">k-space</a> <span class="small">spoil a picture's frequencies and see what breaks</span></li>
-  <li><a href="mrs-helper/">MRS Helper</a> <span class="small">frequencies, shift offsets and flip angles for <sup>129</sup>Xe and <sup>13</sup>C MRS</span></li>
-  <li><a href="coffee.html">Coffee guide</a> <span class="small">what goes into each cup</span></li>
-  <li><a href="tea.html">Tea guide</a> <span class="small">steeping temperatures and times, with a timer</span></li>
-  <li><a href="roll.html">Roll dice</a></li>
-  <li><a href="100doors3.html">100 doors</a></li>
-</ul>
+<div class="desk">
+  <div class="window">
+    <div class="titlebar"><span class="close" aria-hidden="true"></span><span class="t" id="title">mbolding</span></div>
+    <div class="stack" id="stack">
 
-<h2>Elsewhere</h2>
-<ul class="links">
-  <li><a href="https://web-clocks.mark-bolding.workers.dev">Web clocks</a> <span class="small">a gallery of odd clocks</span></li>
-  <li><a href="https://markbolding.com">markbolding.com</a></li>
-  <li><a href="https://mbolding.github.io">mbolding.github.io</a></li>
-  <li><a href="https://markbolding.blogspot.com">Blogger</a></li>
-</ul>
+      <section class="card home" id="home" data-name="Home">
+        <div class="homehead">
+          <div>
+            <h1>mbolding</h1>
+            <p class="sub">I <svg class="heart" viewBox="0 0 7 6" shape-rendering="crispEdges" aria-label="love"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></svg> SDF</p>
+          </div>
+          <a class="clock" id="clock" href="https://web-clocks.mark-bolding.workers.dev" aria-label="The time; more clocks in the gallery">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="face" cx="50" cy="50" r="46"/>
+              <g id="ticks"></g>
+              <line class="hand" id="hour" x1="50" y1="50" x2="50" y2="27" stroke-width="6"/>
+              <line class="hand" id="min" x1="50" y1="50" x2="50" y2="14" stroke-width="4"/>
+              <line class="sec" id="sec" x1="50" y1="58" x2="50" y2="10"/>
+              <circle class="pin" cx="50" cy="50" r="4"/>
+            </svg>
+          </a>
+        </div>
+        <div class="icons">
+          <button class="icon" data-go="blog" data-tip="Blog: new posts, also as a phlog and a gemlog"><svg data-icon="blog"></svg><span>Blog</span></button>
+          <button class="icon" data-go="here" data-tip="Here: toys, tools and guides on this site"><svg data-icon="stack"></svg><span>Here</span></button>
+          <button class="icon" data-go="elsewhere" data-tip="Elsewhere: my other sites"><svg data-icon="globe"></svg><span>Elsewhere</span></button>
+          <a class="icon" href="now.html" data-tip="Now: what I'm up to"><svg data-icon="now"></svg><span>Now</span></a>
+          <a class="icon" href="uses.html" data-tip="Uses: what I work with"><svg data-icon="uses"></svg><span>Uses</span></a>
+          <a class="icon" href="https://web-clocks.mark-bolding.workers.dev" data-tip="Web clocks: a gallery of odd clocks"><svg data-icon="clock"></svg><span>Clocks</span></a>
+        </div>
+        <p class="caption foot">On the <a href="https://sdf.org">SDF Public Access UNIX System</a>. Click an icon, or use the arrows below.</p>
+      </section>
 
-<h2>Theme</h2>
-<div class="themes" id="themes"></div>
+      <section class="card blog" id="blog" data-name="Blog">
+        <h2>Blog</h2>
+        <p class="caption">New posts, also as a <a href="gopher://sdf.org/1/users/mbolding/phlog/">phlog</a> in gopherspace and a <a href="gemini://sdf.org/mbolding/gemlog/">gemlog</a> in Geminispace.</p>
+        <div class="field scroll" id="posts"><ul><li><a href="blog/">Latest posts&hellip;</a></li></ul></div>
+        <div class="btns">
+          <a class="rr default" href="blog/">Open the blog</a>
+          <a class="rr" href="gopher://sdf.org/1/users/mbolding/phlog/">Phlog</a>
+          <a class="rr" href="gemini://sdf.org/mbolding/gemlog/">Gemlog</a>
+        </div>
+      </section>
 
-<footer>On the <a href="https://sdf.org">SDF Public Access UNIX System</a>.</footer>
+      <section class="card here" id="here" data-name="Here">
+        <h2>Here</h2>
+        <div class="icons">
+          <a class="icon" href="notes/" data-tip="Notes: a notepad, a mind map, Mermaid diagrams"><svg data-icon="notes"></svg><span>Notes</span></a>
+          <a class="icon" href="toys/stipple.html" data-tip="Stipple: a picture in dots, or one long line"><svg data-icon="stipple"></svg><span>Stipple</span></a>
+          <a class="icon" href="toys/minesweeper.html" data-tip="Minesweeper: five looks, three sizes or your own"><svg data-icon="mine"></svg><span>Minesweeper</span></a>
+          <a class="icon" href="toys/nonogram.html" data-tip="Nonogram: a new picture puzzle every day"><svg data-icon="nonogram"></svg><span>Nonogram</span></a>
+          <a class="icon" href="calc/" data-tip="Calc: a calculator, plus units, dates, stats, NMR and MRI"><svg data-icon="calc"></svg><span>Calc</span></a>
+          <a class="icon" href="toys/bloch.html" data-tip="Bloch: spins tipping, fanning out and echoing"><svg data-icon="bloch"></svg><span>Bloch</span></a>
+          <a class="icon" href="toys/kspace.html" data-tip="k-space: spoil a picture's frequencies and see what breaks"><svg data-icon="kspace"></svg><span>k-space</span></a>
+          <a class="icon" href="mrs-helper/" data-tip="MRS Helper: frequencies, shift offsets and flip angles for 129Xe, 13C and 31P MRS"><svg data-icon="mrs"></svg><span>MRS Helper</span></a>
+          <a class="icon" href="coffee.html" data-tip="Coffee guide: what goes into each cup"><svg data-icon="coffee"></svg><span>Coffee</span></a>
+          <a class="icon" href="tea.html" data-tip="Tea guide: steeping temperatures and times, with a timer"><svg data-icon="tea"></svg><span>Tea</span></a>
+          <a class="icon" href="roll.html" data-tip="Roll dice"><svg data-icon="dice"></svg><span>Roll dice</span></a>
+          <a class="icon" href="100doors3.html" data-tip="100 doors"><svg data-icon="door"></svg><span>100 doors</span></a>
+        </div>
+      </section>
+
+      <section class="card elsewhere" id="elsewhere" data-name="Elsewhere">
+        <h2>Elsewhere</h2>
+        <div class="away">
+          <a class="rr" href="https://web-clocks.mark-bolding.workers.dev">Web clocks</a><span class="caption">a gallery of odd clocks</span>
+          <a class="rr" href="https://markbolding.com">markbolding.com</a><span></span>
+          <a class="rr" href="https://mbolding.github.io">mbolding.github.io</a><span></span>
+          <a class="rr" href="https://markbolding.blogspot.com">Blogger</a><span></span>
+        </div>
+      </section>
+
+      <div class="bg">
+        <span class="count" id="count">Card 1 of 4</span>
+        <button class="navbtn" data-go="prev" aria-label="Previous card"><svg data-icon="left" viewBox="0 0 16 13"></svg></button>
+        <button class="navbtn" data-go="home" aria-label="Home card"><svg data-icon="home" viewBox="0 0 16 13"></svg></button>
+        <button class="navbtn" data-go="next" aria-label="Next card"><svg data-icon="right" viewBox="0 0 16 13"></svg></button>
+      </div>
+    </div>
+  </div>
+  <form class="msgbox" id="msgform" autocomplete="off">
+    <label for="msg">Message</label>
+    <input id="msg" placeholder="Point at something, or type: go next, go home, go blog, find tea" spellcheck="false">
+  </form>
+</div>
+
+<noscript><div class="field"><p><a href="blog/">Blog</a> · <a href="now.html">Now</a> · <a href="uses.html">Uses</a> · <a href="notes/">Notes</a> · <a href="calc/">Calc</a> · <a href="mrs-helper/">MRS Helper</a> · <a href="tea.html">Tea</a> · <a href="coffee.html">Coffee</a> · <a href="https://web-clocks.mark-bolding.workers.dev">Web clocks</a> · <a href="https://markbolding.com">markbolding.com</a></p></div></noscript>
 
 <script>
-// Each button wears its own theme (style.css's [data-theme] blocks), so it shows
-// what you'd get; Auto shows whatever the system is using now.
-const picker = document.getElementById('themes');
-for (const [name, label] of SiteTheme.themes) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.dataset.theme = name || 'auto';   // auto: light or dark as the system is
-    b.dataset.name = name;
-    b.innerHTML = '<span class="swatch"></span>';
-    b.append(label);
-    b.onclick = () => SiteTheme.set(name);
-    picker.appendChild(b);
+// ---- 1-bit icons, 16x16, '#' is ink ----
+const ICONS = {
+  blog: [
+    '..###########...','..#.........##..','..#.........#.#.','..#.######..####','..#............#','..#.#########..#','..#............#','..#.#######....#',
+    '..#............#','..#.#########..#','..#............#','..#.######.....#','..#............#','..#............#','..##############','................'],
+  stack: [
+    '................','....##########..','....#........#..','..##########.#..','..#........#.#..','##########.#.#..','#........#.#.#..','#.######.#.#.#..',
+    '#........#.#.#..','#.#####..#.#.#..','#........#.#.##.','#.######.#.##...','#........#.#....','#........##.....','##########......','................'],
+  globe: [
+    '.....######.....','...##..##..##...','..#...#..#...#..','.#...#....#...#.','.#...#....#...#.','################','#...#......#...#','#...#......#...#',
+    '#...#......#...#','#...#......#...#','################','.#...#....#...#.','.#...#....#...#.','..#...#..#...#..','...##..##..##...','.....######.....'],
+  now: [
+    '..############..','..#..........#..','...#........#...','...#.######.#...','....#.####.#....','.....#.##.#.....','......#..#......','.......##.......',
+    '......#..#......','.....#....#.....','....#..##..#....','...#..####..#...','...#.######.#...','..#..........#..','..############..','................'],
+  uses: [
+    '..........###...','.........#...#..','........#..##...','........#.#.....','.......##.#...#.','......##..#####.','.....##...###...','....##..........',
+    '...##...........','..##............','.##.............','##..............','#...............','................','................','................'],
+  clock: [
+    '.....######.....','...##......##...','..#....#.....#..','.#.....#......#.','.#.....#......#.','#......#.......#','#......#.......#','#......######..#',
+    '#..............#','#..............#','.#............#.','.#............#.','..#..........#..','...##......##...','.....######.....','................'],
+  notes: [
+    '..#.#.#.#.#.#...','.#############..','.#.#.#.#.#.#.#..','.#...........#..','.#.#########.#..','.#...........#..','.#.#########.#..','.#...........#..',
+    '.#.#######...#..','.#...........#..','.#.#########.#..','.#...........#..','.#.#####.....#..','.#...........#..','.#############..','................'],
+  stipple: [
+    '................','.#..#.#..#.#..#.','..#...##..#.....','#..##.###.#..#..','.#.########...#.','..##########.#..','.#.##########...','..###########.#.',
+    '.#.##########.#.','..#.########.#..','.#...######..#..','..#.#.###.#...#.','.#..#..#..#.#...','...#..#..#...#..','.#....#...#...#.','................'],
+  mine: [
+    '.......#........','.......#........','...#..###..#....','....#######.....','...#########....','...##..#####....','..###..######...','#############...',
+    '..#########.....','...#########....','...#########....','....#######.....','...#..###..#....','.......#........','.......#........','................'],
+  nonogram: [
+    '################','#...#...#...#..#','#.###.#.#...#..#','################','#...#...#...#..#','#.###...#.###..#','################','#...#...#...#..#',
+    '#.###.#.###.#..#','################','#...#...#...#..#','#.#.#.#.###.#..#','################','#..#....#......#','#..#....#......#','################'],
+  calc: [
+    '..############..','..#..........#..','..#.########.#..','..#.#....#.#.#..','..#.#.##.#.#.#..','..#.########.#..','..#..........#..','..#.##.##.##.#..',
+    '..#.##.##.##.#..','..#..........#..','..#.##.##.##.#..','..#.##.##.##.#..','..#..........#..','..#.##.#####.#..','..############..','................'],
+  bloch: [
+    '.....######.....','...##...#..##...','..#.....##...#..','.#......#.#...#.','.#......#..#..#.','#.......#......#','#.......#......#','#.......#....###',
+    '#......#.###...#','#.....#.....##.#','.#...#........#.','.#..#.........#.','..##.........#..','...##......##...','.....######.....','................'],
+  kspace: [
+    '................','.#...#...#...#..','................','.#...#.#.#...#..','.......#........','.#.#.#####.#.#..','......###.......','.#.#########.#..',
+    '......###.......','.#.#.#####.#.#..','.......#........','.#...#.#.#...#..','................','.#...#...#...#..','................','................'],
+  mrs: [
+    '................','.........#......','.........#......','.........#......','........##......','........#.#.....','..#.....#.#.....','..#.....#.#.....',
+    '.#.#...#...#....','.#.#...#...#..#.','.#.#..#.....#.##','#...##.......#..','################','#...#...#...#...','................','................'],
+  coffee: [
+    '................','....#..#..#.....','...#..#..#......','....#..#..#.....','................','.##########.....','.#........####..','.#........#..#..',
+    '.#........#..#..','.#........####..','.#........#.....','..#......#......','...######.......','.###########....','................','................'],
+  tea: [
+    '................','.......##.......','......####......','....########....','...#........#...','.#.#........#.#.','#..#........#.##','#..#........#.#.',
+    '.#.#........#.#.','..##........##..','...#........#...','....########....','.....######.....','................','................','................'],
+  dice: [
+    '................','.##########.....','#..........#....','#.##....##.#....','#.##....##.#....','#..........#....','#....##....#....','#....##....#....',
+    '#..........#....','#.##....##.#....','#.##....##.#....','#..........#....','.##########.....','................','................','................'],
+  door: [
+    '................','...##########...','...#........#...','...#.######.#...','...#.#....#.#...','...#.#....#.#...','...#.######.#...','...#......###...',
+    '...#......###...','...#.######.#...','...#.#....#.#...','...#.#....#.#...','...#.######.#...','...#........#...','.##############.','................'],
+  left: [
+    '......#.........','.....##.........','....#.#.........','...#..#########.','..#...........#.','.#............#.','#.............#.','.#............#.',
+    '..#...........#.','...#..#########.','....#.#.........','.....##.........','......#.........'],
+  right: [
+    '.........#......','.........##.....','.........#.#....','.#########..#...','.#...........#..','.#............#.','.#.............#','.#............#.',
+    '.#...........#..','.#########..#...','.........#.#....','.........##.....','.........#......'],
+  home: [
+    '.......##.......','......#..#......','.....#....#.....','....#......#....','...#........#...','..#..........#..','.##############.','..#..........#..',
+    '..#..###.....#..','..#..#.#.###.#..','..#..#.#.#.#.#..','..#..#.#.###.#..','..############..'],
+};
+function paint(svg, rows) {
+  const w = rows[0].length, h = rows.length;
+  if (!svg.getAttribute('viewBox')) svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.setAttribute('shape-rendering', 'crispEdges');
+  svg.setAttribute('aria-hidden', 'true');
+  let ink = '', fill = '';
+  rows.forEach((r, y) => {
+    // white under the outline so an icon reads on any background
+    const first = r.indexOf('#'), last = r.lastIndexOf('#');
+    if (first >= 0) fill += `M${first} ${y}h${last - first + 1}v1h-${last - first + 1}z`;
+    for (let x = 0; x < w; x++) if (r[x] === '#') ink += `M${x} ${y}h1v1h-1z`;
+  });
+  svg.innerHTML = `<path fill="#fff" d="${fill}"/><path fill="#000" d="${ink}"/>`;
 }
-function mark() {
-    const current = SiteTheme.get();
-    for (const b of picker.children) b.setAttribute('aria-pressed', b.dataset.name === current);
-}
-window.addEventListener('themechange', mark);
-mark();
+document.querySelectorAll('svg[data-icon]').forEach(s => paint(s, ICONS[s.dataset.icon]));
+paint(document.getElementById('logo'), ICONS.stack);
 
-// The clock: hands set from the local time, the second hand stepping once a second.
+// ---- The stack ----
+const cards = [...document.querySelectorAll('.card')];
+const names = cards.map(c => c.id);
+let current = -1;
+const trail = [];
+const title = document.getElementById('title'), count = document.getElementById('count');
+const gomenu = document.getElementById('gomenu');
+cards.slice(1).forEach(c => {
+  const li = document.createElement('li'), b = document.createElement('button');
+  b.dataset.go = c.id; b.textContent = c.dataset.name; li.append(b); gomenu.append(li);
+});
+
+function show(i, effect, remember = true) {
+  i = (i + cards.length) % cards.length;
+  if (i === current) return;
+  if (remember && current >= 0) trail.push(current);
+  cards.forEach(c => c.classList.remove('on', 'wipe', 'back', 'iris'));
+  const c = cards[i];
+  c.classList.add('on');
+  if (effect) { void c.offsetWidth; c.classList.add(...effect.split(' ')); }
+  current = i;
+  title.textContent = i === 0 ? 'mbolding' : `mbolding \u2014 ${c.dataset.name}`;
+  count.textContent = `Card ${i + 1} of ${cards.length}`;
+  const hash = i === 0 ? '' : '#' + c.id;
+  if (location.hash !== hash) window.history.replaceState(null, '', hash || location.pathname);
+}
+function go(where) {
+  if (where === 'next') show(current + 1, 'wipe');
+  else if (where === 'prev') show(current - 1, 'wipe back');
+  else if (where === 'back') { if (trail.length) show(trail.pop(), 'wipe back', false); }
+  else if (where === 'home') show(0, 'iris');
+  else if (names.includes(where)) show(names.indexOf(where), names.indexOf(where) > current ? 'wipe' : 'wipe back');
+}
+show(Math.max(0, names.indexOf(location.hash.slice(1))), null, false);
+window.addEventListener('hashchange', () => { const i = names.indexOf(location.hash.slice(1)); show(i < 0 ? 0 : i, 'iris'); });
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]');
+  if (b) { go(b.dataset.go); closeMenus(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input')) return;
+  if (e.key === 'ArrowRight') go('next');
+  else if (e.key === 'ArrowLeft') go('prev');
+  else if (e.key === 'h' || e.key === 'H' || e.key === 'Home') go('home');
+  else if (e.key === '~' || e.key === '`') go('back');
+  else if (e.key === 'Escape') closeMenus();
+  else return;
+  flash(e.key);
+});
+function flash(key) {
+  const which = { ArrowRight: 'next', ArrowLeft: 'prev', h: 'home', H: 'home', Home: 'home' }[key];
+  const b = which && document.querySelector(`.navbtn[data-go="${which}"]`);
+  if (b) { b.classList.add('hilite'); setTimeout(() => b.classList.remove('hilite'), 120); }
+}
+
+// ---- Menus ----
+const menuButtons = [...document.querySelectorAll('.menubar .m > button')];
+function closeMenus() { menuButtons.forEach(b => { b.setAttribute('aria-expanded', 'false'); b.nextElementSibling.classList.remove('open'); }); }
+menuButtons.forEach(b => {
+  b.addEventListener('click', e => {
+    e.stopPropagation();
+    const open = b.getAttribute('aria-expanded') === 'true';
+    closeMenus();
+    if (!open) { b.setAttribute('aria-expanded', 'true'); b.nextElementSibling.classList.add('open'); }
+  });
+  b.addEventListener('mouseenter', () => { if (menuButtons.some(o => o.getAttribute('aria-expanded') === 'true') && b.getAttribute('aria-expanded') !== 'true') b.click(); });
+});
+document.addEventListener('click', e => { if (!e.target.closest('.menubar')) closeMenus(); });
+
+// Theme menu: picks the theme the rest of the site uses (this stack stays black and white).
+const themeMenu = document.getElementById('thememenu');
+for (const [name, label] of SiteTheme.themes) {
+  const li = document.createElement('li'), b = document.createElement('button');
+  b.dataset.name = name; b.textContent = label; b.setAttribute('role', 'menuitemradio');
+  b.addEventListener('click', () => { SiteTheme.set(name); closeMenus(); });
+  li.append(b); themeMenu.append(li);
+}
+const note = document.createElement('li'); note.className = 'sep'; themeMenu.append(note);
+const hint = document.createElement('li'); hint.textContent = 'for the other pages'; hint.style.cssText = 'font-size:12px;padding:0 18px 0 22px'; themeMenu.append(hint);
+function markTheme() { const cur = SiteTheme.get(); for (const b of themeMenu.querySelectorAll('button')) b.setAttribute('aria-checked', b.dataset.name === cur); }
+window.addEventListener('themechange', markTheme); markTheme();
+
+// ---- Message box: tips on hover, and a few commands ----
+const msg = document.getElementById('msg');
+document.addEventListener('mouseover', e => { const t = e.target.closest('[data-tip]'); if (t && document.activeElement !== msg) msg.value = t.dataset.tip; });
+document.addEventListener('focusin', e => { const t = e.target.closest('[data-tip]'); if (t) msg.value = t.dataset.tip; });
+document.getElementById('msgform').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = msg.value.trim().toLowerCase().replace(/^(go\s+(to\s+)?(card\s+)?|find\s+)/, '');
+  if (['next', 'prev', 'previous', 'back', 'home', 'first', 'last'].includes(q)) {
+    go({ previous: 'prev', first: 'home', last: names[names.length - 1] }[q] || q);
+  } else if (names.includes(q)) {
+    go(q);
+  } else if (/^\d+$/.test(q)) {
+    show(+q - 1, 'wipe');
+  } else if (q) {
+    const hit = [...document.querySelectorAll('[data-tip]')].find(el => el.dataset.tip.toLowerCase().includes(q));
+    if (hit && hit.href) { msg.value = 'Opening ' + hit.dataset.tip.split(':')[0] + '\u2026'; location.href = hit.href; return; }
+    if (hit) { hit.click(); return; }
+    msg.value = `Can't find "${q}".`; msg.select(); return;
+  }
+  msg.value = '';
+});
+
+// ---- Blog posts into the scrolling field ----
+fetch('blog/').then(r => r.ok ? r.text() : Promise.reject()).then(html => {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const items = [...doc.querySelectorAll('.posts li')].slice(0, 40);
+  if (!items.length) return;
+  const ul = document.createElement('ul');
+  for (const it of items) {
+    const a0 = it.querySelector('a'); if (!a0) continue;
+    const li = document.createElement('li');
+    const d = document.createElement('span'); d.className = 'date'; d.textContent = (it.querySelector('.date') || {}).textContent || '';
+    const a = document.createElement('a'); a.textContent = a0.textContent; a.title = a0.textContent;
+    const href = a0.getAttribute('href') || '';
+    a.href = /^[a-z]+:/i.test(href) ? (href.startsWith('http') ? href : 'blog/') : 'blog/' + href;
+    li.append(d, a); ul.append(li);
+  }
+  const box = document.getElementById('posts'); box.textContent = ''; box.append(ul);
+}).catch(() => {});
+
+// ---- Clocks ----
 const ticks = document.getElementById('ticks');
 for (let i = 0; i < 12; i++) {
-    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    l.setAttribute('class', 'tick');
-    l.setAttribute('x1', 50); l.setAttribute('x2', 50);
-    l.setAttribute('y1', i % 3 ? 9 : 7); l.setAttribute('y2', i % 3 ? 13 : 15);
-    l.setAttribute('transform', `rotate(${i * 30} 50 50)`);
-    ticks.appendChild(l);
+  const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  l.setAttribute('class', 'tick'); l.setAttribute('x1', 50); l.setAttribute('x2', 50);
+  l.setAttribute('y1', i % 3 ? 9 : 7); l.setAttribute('y2', i % 3 ? 13 : 16);
+  l.setAttribute('transform', `rotate(${i * 30} 50 50)`); ticks.appendChild(l);
 }
 const WORDS = ['twelve', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'];
+const clocktext = document.getElementById('clocktext');
 function tickClock() {
-    const d = new Date(), h = d.getHours() % 12, m = d.getMinutes(), s = d.getSeconds();
-    const turn = (id, deg) => document.getElementById(id).setAttribute('transform', `rotate(${deg} 50 50)`);
-    turn('hour', (h + m / 60) * 30); turn('min', (m + s / 60) * 6); turn('sec', s * 6);
-    // Its label reads the time the way you'd say it, to the nearest five minutes.
-    const five = Math.round(m / 5) * 5, past = five <= 30;
-    const hour = WORDS[(past ? h : h + 1) % 12];
-    const mins = { 0: '', 5: 'five', 10: 'ten', 15: 'quarter', 20: 'twenty', 25: 'twenty-five', 30: 'half' }[past ? five : 60 - five];
-    const said = five === 0 || five === 60 ? `about ${hour} o'clock` : `about ${mins} ${past ? 'past' : 'to'} ${hour}`;
-    document.getElementById('clock').title = `It's ${said}. More clocks in the gallery.`;
-    setTimeout(tickClock, 1000 - d.getMilliseconds());
+  const d = new Date(), h = d.getHours() % 12, m = d.getMinutes(), s = d.getSeconds();
+  const turn = (id, deg) => document.getElementById(id).setAttribute('transform', `rotate(${deg} 50 50)`);
+  turn('hour', (h + m / 60) * 30); turn('min', (m + s / 60) * 6); turn('sec', s * 6);
+  clocktext.textContent = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  const five = Math.round(m / 5) * 5, past = five <= 30;
+  const hour = WORDS[(past ? h : h + 1) % 12];
+  const mins = { 0: '', 5: 'five', 10: 'ten', 15: 'quarter', 20: 'twenty', 25: 'twenty-five', 30: 'half' }[past ? five : 60 - five];
+  const said = five === 0 || five === 60 ? `about ${hour} o'clock` : `about ${mins} ${past ? 'past' : 'to'} ${hour}`;
+  document.getElementById('clock').title = `It's ${said}. More clocks in the gallery.`;
+  document.getElementById('clock').dataset.tip = `It's ${said}. Click for the clock gallery.`;
+  setTimeout(tickClock, 1000 - d.getMilliseconds());
 }
 tickClock();
 </script>
