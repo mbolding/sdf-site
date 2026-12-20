@@ -1,0 +1,7 @@
+# South Dakota
+
+2026-12-18
+
+South Dakota
+
+=> ./ Gemlog

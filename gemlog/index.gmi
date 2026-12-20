@@ -1,5 +1,6 @@
 # mbolding's gemlog
 
+=> 2026-12-18-south-dakota.gmi 2026-12-18 South Dakota
 => 2026-12-08-post.gmi 2026-12-08 ἀρχὴ γὰρ ἡ φύσις μᾶλλον τῆς ὕλης
 => 2026-12-05-the-smyrno-stories.gmi 2026-12-05 The Smyrno Stories
 => 2026-12-05-two-diner-stories.gmi 2026-12-05 Two Diner Stories
